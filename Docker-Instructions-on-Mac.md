@@ -10,7 +10,7 @@
 
 Now we're ready to run the docker container:
 
-`docker run -it -e DISPLAY=host.docker.internal:0 joedurbak/photopipe`
+`docker run -it --name photopipe -e DISPLAY=host.docker.internal:0 joedurbak/photopipe`
 
 This will start a bash shell within the container.
 
