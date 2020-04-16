@@ -6,11 +6,11 @@
 
 * Set XQuartz to "Allow connections from network clients"
 
-# Run the docker container
+# Fetch and run the docker container
 
-Now we're ready to run the docker container:
+Now we're ready to run the docker container in the terminal by running:
 
-`docker run -it --name photopipe -e DISPLAY=host.docker.internal:0 joedurbak/photopipe`
+`docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY=host.docker.internal:0 --name photopipe1 joedurbak/photopipe`
 
 This will start a bash shell within the container.
 
@@ -30,6 +30,18 @@ python test.py
 
 `ds9 /work/photometrypipeline/test/copy/reduced/coaddGRB190829A_20200129T021951840_r.fits`
 
-* Check that your files are available within the container by exploring the /mnt directory
+* Check that your files are available within the container by running
 
+`ls /mnt/data`
 
+* Exit the container by running `exit`
+
+# Using the Container Again
+
+Now that you've downloaded and run this container, you can use it again by running:
+
+`docker start photopipe1 bash`
+
+Also, if you want to create a new container, you just need to do the same docker run command as before, but with a new name. For example:
+
+`docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY=host.docker.internal:0 --name photopipe2 joedurbak/photopipe`
