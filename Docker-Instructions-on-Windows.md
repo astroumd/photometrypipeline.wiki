@@ -1,3 +1,7 @@
+These instructions assume that you have little, to no experience with docker. 
+
+It's worth noting that configuring Windows to work with Linux Docker containers is a bit more complicated than if you were doing this on a Unix or Linux OS. This will likely improve when Windows Subsystem for Linux 2 (WSL2) is released widely. I would also note that there are a lot of useful tools available through docker, so it's worth going through this process.
+
 # Install dependencies
 
 * Make sure you have Windows 10 Professional edition. Docker doesn't work on Windows 10 Home edition. You can check this by following these [instructions](https://support.microsoft.com/en-us/help/13443/windows-which-version-am-i-running).
@@ -11,6 +15,8 @@
     * SMB Direct
 
     * Windows PowerShell 2.0
+
+* Create a Virtual Switch with Hyper-V using these [instructions](https://docs.docker.com/machine/drivers/hyper-v/#example)
 
 ![windows_features](https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/windows_features.jpg)
 
@@ -42,7 +48,7 @@ Open XLaunch, and configure as shown.
 
 * Place your config.xlaunch file in the Startup folder so that your X Server starts automatically
 
-    * C:\Users\**your_username**\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
+    * C:\Users\\**your_username**\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
 
 ## Start the Docker Daemon
 
@@ -72,18 +78,18 @@ Open XLaunch, and configure as shown.
 
 * Now we're ready to run the docker container in the PowerShell by replacing `/path/to/your/data/directory` and `IPADDRESS` with the necessary values and running:
 
-        docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY="IPADDRESS:0.0" --name photopipe1 joedurbak/photopipe
+        docker run -it -v /path/to/your/data/directory:/mnt/data -e DISPLAY="IPADDRESS:0.0" --name photopipe1 joedurbak/photopipe
 
-This will start a bash shell within the container.
+    * Note: on Windows, you will still need to use "/" instead "\\" for your file paths.
+
+        * Example: If I put the data in a directory called Data in my Documents folder, I would replace '/path/to/your/data/directory' as follows
+
+                docker run -it -v c:/Users/durba/Documents/Data:/mnt/data -e DISPLAY="IPADDRESS:0.0" --name photopipe1 joedurbak/photopipe
+
+
+    This will start a bash shell within the container.
 
 Now that this is working, let's run some tests.
-
-* Note: on Windows, you will still need to use "/" instead "\" for your file paths.
-
-    * Example: If I put the data in a directory called Data in my Documents folder, I would replace '/path/to/your/data/directory' as follows
-
-            docker run -it -e -v c:/Users/durba/Documents/LMI:/mnt/data/lmi DISPLAY=host.docker.internal:0 --name photopipe1 joedurbak/photopipe
-
 
 * Check that your files are available within the container by running
 
@@ -112,4 +118,4 @@ Now that you've downloaded and run this container, you can use it again by runni
 
 Also, if you want to create a new container, you just need to do the same docker run command as before, but with a new name. For example:
 
-    docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY=host.docker.internal:0 --name photopipe2 joedurbak/photopipe
+    docker run -it -v /path/to/your/data/directory:/mnt/data -e DISPLAY="IPADDRESS:0.0" --name photopipe2 joedurbak/photopipe
