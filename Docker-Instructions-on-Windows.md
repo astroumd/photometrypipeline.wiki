@@ -16,9 +16,9 @@ It's worth noting that configuring Windows to work with Linux Docker containers 
 
     * Windows PowerShell 2.0
 
-* Create a Virtual Switch with Hyper-V using these [instructions](https://docs.docker.com/machine/drivers/hyper-v/#example)
-
 ![windows_features](https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/windows_features.jpg)
+
+* Create a Virtual Switch with Hyper-V using these [instructions](https://docs.docker.com/machine/drivers/hyper-v/#example)
 
 * [Install docker](https://docs.docker.com/docker-for-windows/install/)
 
