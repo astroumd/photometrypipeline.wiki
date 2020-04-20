@@ -62,21 +62,21 @@ Open XLaunch, and configure as shown.
 
 * Fix ds9 installation bug
 
-      cd ~/installation_dependencies
+      cd ~/installation_files
       wget http://ds9.si.edu/download/debian9/ds9.debian9.8.1.tar.gz
       tar xzvf ds9.debian9.8.1.tar.gz
-      mv ds9 /usr/local/bin
-      rm /usr/bin/ds9
+      sudo mv ds9 /usr/local/bin
+      sudo rm /usr/bin/ds9
 
 * Install remaining AstrOmatic dependency
 
-      cd ~/installation_dependencies
+      cd ~/installation_files
       wget http://cdsarc.u-strasbg.fr/ftp/pub/sw/cdsclient.tar.gz
       tar -zxvf cdsclient.tar.gz
       cd cdsclient-3.84/
       ./configure
       make
-      make install
+      sudo make install
 
 # Install photopipe
 
@@ -86,8 +86,9 @@ Open XLaunch, and configure as shown.
     conda develop photometrypipeline
     cd photometrypipeline
     python setup.py build
-    rm /usr/local/lib/python2.7/site-packages/matplotlib/mpl-data/matplotlibrc
-    cp /work/photometrypipeline/matplotlibrc /usr/local/lib/python2.7/site-packages/matplotlib/mpl-data/matplotlibrc
+    pltrc=$(python -c "import matplotlib; print(matplotlib.matplotlib_fname())")
+    sudo rm $pltrc
+    sudo cp ~/photometrypipeline/matplotlibrc $pltrc
 
 # Test the installation
 
