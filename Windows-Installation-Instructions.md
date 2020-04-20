@@ -32,4 +32,59 @@ Open XLaunch, and configure as shown.
 
     * C:\Users\\**your_username**\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
 
-* Install Debian Dependencies
+# Install Debian Environment Dependencies
+
+* Open Debian Terminal
+
+* Install libraries from the Debian package manager
+
+        apt-get update -y
+        apt-get install -y apt-utils git sextractor swarp scamp missfits gfortran libatlas-base-dev libpng-dev libfreetype6-dev libxft-dev python-tk libsm-dev x11-apps saods9 make wget
+
+* Link dependencies to match photopipe's expected commands
+
+        ln -s /usr/bin/sextractor /usr/bin/sex
+        ln -s /usr/bin/SWarp /usr/bin/swarp
+
+* Install miniconda 2
+
+        mkdir ~/installation_files
+        cd ~/installation_files
+        wget https://repo.anaconda.com/miniconda/Miniconda2-latest-Linux-x86_64.sh
+        bash Miniconda2-latest-Linux-x86_64.sh
+
+* Restart terminal to make conda commands available
+
+* Install python dependencies
+
+        conda create -n photopipe python=2.7 numpy scipy matplotlib astropy jsonschema ipython conda-build
+        conda activate photopipe
+
+* Fix ds9 installation bug
+
+        cd ~/installation_dependencies
+        wget http://ds9.si.edu/download/debian9/ds9.debian9.8.1.tar.gz
+        tar xzvf ds9.debian9.8.1.tar.gz
+        mv ds9 /usr/local/bin
+        rm /usr/bin/ds9
+
+* Install remaining AstrOmatic dependency
+
+        cd ~/installation_dependencies
+        wget http://cdsarc.u-strasbg.fr/ftp/pub/sw/cdsclient.tar.gz
+        tar -zxvf cdsclient.tar.gz
+        cd cdsclient-3.84/
+        ./configure
+        make
+        make install
+
+# Install photopipe
+
+    cd ~  # or wherever you would like this folder to live
+    conda activate photopipe
+    git clone https://github.com/astroumd/photometrypipeline.git
+    conda develop photometrypipeline
+    cd photometrypipeline
+    python setup.py build
+    rm /usr/local/lib/python2.7/site-packages/matplotlib/mpl-data/matplotlibrc
+    cp /work/photometrypipeline/matplotlibrc /usr/local/lib/python2.7/site-packages/matplotlib/mpl-data/matplotlibrc
