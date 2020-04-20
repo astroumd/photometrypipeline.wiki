@@ -88,3 +88,33 @@ Open XLaunch, and configure as shown.
     python setup.py build
     rm /usr/local/lib/python2.7/site-packages/matplotlib/mpl-data/matplotlibrc
     cp /work/photometrypipeline/matplotlibrc /usr/local/lib/python2.7/site-packages/matplotlib/mpl-data/matplotlibrc
+
+# Test the installation
+
+* Test that the pipeline is working
+
+      cd ~/photometrypipeline
+      conda activate photopipe
+      python test.py  # respond 'y' to the prompts
+
+* Test that X forwarding is working
+
+      xlogo
+
+    You should see the X server logo appear
+
+* Test that matplotlib plots can be shown
+
+    Start an ipython console
+
+      ipython
+
+    Create a plot
+
+      from matplotlib import pyplot as plt
+      
+      x = [1, 2, 3]
+      y = [4, 5, 6]
+
+      plt.plot(x,y)
+      plt.show()
