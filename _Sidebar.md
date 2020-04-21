@@ -8,7 +8,7 @@
 
 ## From Source
 * [Windows Installation Instructions](https://github.com/astroumd/photometrypipeline/wiki/Windows-Installation-Instructions)
-* [Mac OS Installation Installation Instructions](https://github.com/astroumd/photometrypipeline/wiki/Docker-Instructions-on-Windows)
+* [Mac OS Installation Instructions](https://github.com/astroumd/photometrypipeline/wiki/Docker-Instructions-on-Windows)
 * [Linux-Debian Installation Instructions](https://github.com/astroumd/photometrypipeline/wiki/Docker-Instructions-on-Windows)
 
 # Reference Documentation
