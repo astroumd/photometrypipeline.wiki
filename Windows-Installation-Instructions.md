@@ -89,10 +89,12 @@ Open XLaunch, and configure as shown.
 
 # Switch matplotlib interactive backend to get rid of QT error
 
-    cd /
+    cd ~/installation_files
     conda activate photopipe
     pltrc=$(python -c "import matplotlib; print(matplotlib.matplotlib_fname())")
     sed 's/#backend : qt5agg/backend : TKagg/g' $pltrc > ./temprc
+    cp $pltrc matplotlibrc_old
+    cp ./temprc $pltrc
 
 # Test the installation
 
