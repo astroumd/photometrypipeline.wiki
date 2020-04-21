@@ -80,21 +80,23 @@ Open XLaunch, and configure as shown.
 
 # Install photopipe
 
-    cd ~  # or wherever you would like this folder to live
-    conda activate photopipe
-    git clone https://github.com/astroumd/photometrypipeline.git
-    conda develop photometrypipeline
-    cd photometrypipeline
-    python setup.py build
+* clone and build photopipe
 
-# Switch matplotlib interactive backend to get rid of QT error
+      cd ~  # or wherever you would like this folder to live
+      conda activate photopipe
+      git clone https://github.com/astroumd/photometrypipeline.git
+      conda develop photometrypipeline
+      cd photometrypipeline
+      python setup.py build
 
-    cd ~/installation_files
-    conda activate photopipe
-    pltrc=$(python -c "import matplotlib; print(matplotlib.matplotlib_fname())")
-    sed 's/#backend : qt5agg/backend : TKagg/g' $pltrc > ./temprc
-    cp $pltrc matplotlibrc_old
-    cp ./temprc $pltrc
+* Switch matplotlib interactive backend to get rid of QT error
+
+      cd ~/installation_files
+      conda activate photopipe
+      pltrc=$(python -c "import matplotlib; print(matplotlib.matplotlib_fname())")
+      sed 's/#backend : qt5agg/backend : TKagg/g' $pltrc > ./temprc
+      cp $pltrc matplotlibrc_old
+      cp ./temprc $pltrc
 
 # Test the installation
 
