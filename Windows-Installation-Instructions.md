@@ -39,7 +39,7 @@ Open XLaunch, and configure as shown.
 * Install libraries from the Debian package manager
 
       sudo apt-get update -y
-      sudo apt-get install -y apt-utils git sextractor swarp scamp missfits gfortran libatlas-base-dev libpng-dev libfreetype6-dev libxft-dev python-tk libsm-dev x11-apps saods9 make wget
+      sudo apt-get install -y apt-utils git sextractor swarp scamp missfits gfortran libatlas-base-dev libpng-dev libfreetype6-dev libxft-dev tcl-dev tk-dev python-tk libsm-dev x11-apps saods9 make wget
 
 * Link dependencies to match photopipe's expected commands
 
