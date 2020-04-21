@@ -32,7 +32,7 @@ Now that this is working, let's run some tests.
 
 Now that you've downloaded and run this container, you can use it again by running:
 
-    $ docker start photopipe1 bash`
+    $ docker start photopipe1 bash
 
 Also, if you want to create a new container, you just need to do the same docker run command as before, but with a new name. For example:
 
