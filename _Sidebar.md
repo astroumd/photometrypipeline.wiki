@@ -5,6 +5,7 @@
 ## Docker
 * [Docker Instructions on Mac](https://github.com/astroumd/photometrypipeline/wiki/Docker-Instructions-on-Mac)
 * [Docker Instructions on Windows](https://github.com/astroumd/photometrypipeline/wiki/Docker-Instructions-on-Windows)
+* [Docker Already Installed](https://github.com/astroumd/photometrypipeline/wiki/Docker)
 
 ## From Source
 * [Windows Installation Instructions](https://github.com/astroumd/photometrypipeline/wiki/Windows-Installation-Instructions)
