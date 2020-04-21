@@ -13,7 +13,7 @@
 * [identify_matches](#identify_matches) - Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate distances.
 
 ##piprepare
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L12 "Source") **piprepare**(<i>filename, [outname=None, biasfile=None, darkfile=None, verbose=1]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L12 "Source") **piprepare**(<i>filename, [outname=None, biasfile=None, darkfile=None, verbose=1]</i>)
 
 Adds additional header keywords needed later on in the pipeline and removes unnecessary header keywords by looking through a list of mandatory keywords. Also runs bias and dark subtraction for filters with an existing master bias/dark (CCDs). The prepared images are written to disk with `outname`.
 
@@ -26,7 +26,7 @@ Adds additional header keywords needed later on in the pipeline and removes unne
 * `verbose` **{bool, optional}**: Print out comments.
 
 ##flatpipeproc
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L131 "Source") **flatpipeproc**(<i>filename, flatname, [flatminval=0, flatmaxval=0]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L131 "Source") **flatpipeproc**(<i>filename, flatname, [flatminval=0, flatmaxval=0]</i>)
 
 Checks if flat is same size as data, then divides for correct filter.
 
@@ -38,7 +38,7 @@ Checks if flat is same size as data, then divides for correct filter.
 * `flatmaxval` **{float, optional}**: If not set to 0 below this value will set to NaNs.
 
 ##skypipecombine
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L220 "Source") **skypipecombine**(<i>filelist, outfile, filt, pipevar, [removeobjects=None, objthresh=6, algorithm='median', trimlo=None, trimhi=None, mincounts=1, maxcounts=55000, satlevel=30000, type=None]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L220 "Source") **skypipecombine**(<i>filelist, outfile, filt, pipevar, [removeobjects=None, objthresh=6, algorithm='median', trimlo=None, trimhi=None, mincounts=1, maxcounts=55000, satlevel=30000, type=None]</i>)
 
 Create sigma clipped median sky flat. Scales each file based on the overall sigma clipped median, then removes objects selected with `sextractor` (uses flux fraction radius) in each file. Removes saturated pixels. Calculates sigma clipped median of each pixel and saves anything with non-finite values (saturated or source) to the median of the entire frame.  Save with `outfile` name.
 
@@ -47,7 +47,7 @@ Create sigma clipped median sky flat. Scales each file based on the overall sigm
 * `filename` **{str or list of str}**: Absolute path to FITS file, or list of paths, or file w/list of paths.
 * `outfile` **{str}**: Name for output fits file.
 * `filt` **{str}**: Absolute path to filter file.
-* `pipevar` **{dict}**: (Input pipeline parameters)[https://github.com/maxperry/photometrypipeline/wiki/autoproc_steps.py#pipeline-input-parameters].
+* `pipevar` **{dict}**: (Input pipeline parameters)[https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#pipeline-input-parameters].
 * `removeobjects` **{bool, optional}**: Specifies if objects should be removed.
 * `objthresh` **{float, optional}**: Sets sigma in [removeobjects](#removeobjects) (default is 6).
 * `algorithm` **{str, optional}**: Algorithm to solve (mean or median, default is `median`).
@@ -62,7 +62,7 @@ Create sigma clipped median sky flat. Scales each file based on the overall sigm
 [medclip](#medclip), `sextractor`.
 
 #### Example & Usage
-See autoproc_steps.py at [line 277](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L277).
+See autoproc_steps.py at [line 277](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L277).
 
 ```python
 skypipecombine( files[skyflats], 
@@ -74,7 +74,7 @@ skypipecombine( files[skyflats],
 ```
 
 ##skypipeproc
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L428 "Source") **skypipeproc**(<i>filename, flatname, outfile, [flatminval=None, flatmaxval=None]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L428 "Source") **skypipeproc**(<i>filename, flatname, outfile, [flatminval=None, flatmaxval=None]</i>)
 
 Subtracts sky flat from data and then subtracts median of that from remaining data. 
 
@@ -87,7 +87,7 @@ Subtracts sky flat from data and then subtracts median of that from remaining da
 * `flatmaxval` **{float, optional}**: Maximum required value in flat.
 
 ##cosmiczap
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L534 "Source") **cosmiczap**(<i>filename, outname, [sigclip=6.0, maxiter=3, verbose=True]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L534 "Source") **cosmiczap**(<i>filename, outname, [sigclip=6.0, maxiter=3, verbose=True]</i>)
 
 Removes cosmic rays using Laplacian cosmic ray identification written in [cosmics.py](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/cosmics.py).  
 
@@ -100,7 +100,7 @@ Removes cosmic rays using Laplacian cosmic ray identification written in [cosmic
 * `verbose` **{bool, optional}**: Print out comments.
 
 #### Example & Usage
-See autoproc_steps.py at [line 484](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L484).
+See autoproc_steps.py at [line 484](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L484).
 
 ```python
 cosmiczap( file, 
@@ -111,7 +111,7 @@ cosmiczap( file,
 ```
 
 ##astrometry
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L573 "Source") **astrometry**(<i>atfimages, [scamprun=1, pipevar=None]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L573 "Source") **astrometry**(<i>atfimages, [scamprun=1, pipevar=None]</i>)
 
 Run `sextractor` and `scamp` to refine astrometric solution.  
 
@@ -119,13 +119,13 @@ Run `sextractor` and `scamp` to refine astrometric solution.
 
 * `atfimages` **{list of str}**: List of absolute paths of images to run through `scamp`.
 * `scamprun` **{int, optional}**: The first run does a LOOSE run with distortion degree 1, any other run will look for high distortion parameters, if it finds it will use distortion degree 7, otherwise 3 (will also cut out `FLXSCALE` on runs after 1).
-* `pipevar` **{dict}**: (Input pipeline parameters)[https://github.com/maxperry/photometrypipeline/wiki/autoproc_steps.py#pipeline-input-parameters].
+* `pipevar` **{dict}**: (Input pipeline parameters)[https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#pipeline-input-parameters].
 
 #### Example & Usage
-See autoproc_steps.py at [line 619](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L619) and [line 622](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L622).
+See autoproc_steps.py at [line 619](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L619) and [line 622](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L622).
 
 ##findsexobj
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L673 "Source") **findsexobj**(<i>file, sigma, pipevar, [masksfx=None, zeropt=25.0, maptype='MAP_WEIGHT', wtimage=None, fwhm=1.5, pix=0.3787, aperture=5.0, elong_cut=1.5, quite=0]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L673 "Source") **findsexobj**(<i>file, sigma, pipevar, [masksfx=None, zeropt=25.0, maptype='MAP_WEIGHT', wtimage=None, fwhm=1.5, pix=0.3787, aperture=5.0, elong_cut=1.5, quite=0]</i>)
 
 Finds `sextractor` objects with optional inputs. Estimates seeing from stars found.   
 
@@ -133,7 +133,7 @@ Finds `sextractor` objects with optional inputs. Estimates seeing from stars fou
 
 * `file` **{str}**: Absolute path to FITS file to run `sextractor` on.
 * `sigma` **{float}**: Detection threshold and analysis threshold for `sextractor`.
-* `pipevar` **{dict}**: (Input pipeline parameters)[https://github.com/maxperry/photometrypipeline/wiki/autoproc_steps.py#pipeline-input-parameters].
+* `pipevar` **{dict}**: (Input pipeline parameters)[https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#pipeline-input-parameters].
 * `masksfx` **{str, optional}**: Identifier for `sextractor` `CHECKIMAGE_NAME`.
 * `zeropt` **{float, optional}**: Input value for `sextractor` `MAG_ZEROPOINT`.
 * `wtimage` **{str, optional}**: Absolute file for input for `sextractor` `WEIGHT_IMAGE`.
@@ -144,10 +144,10 @@ Finds `sextractor` objects with optional inputs. Estimates seeing from stars fou
 * `quiet` **{bool, optional}**: Disable output from `sextractor`.
 
 #### Example & Usage
-See autoproc_steps.py (`autopipestack`) at [line 745](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L745), [line 935](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L935) and  [line 944](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L944).
+See autoproc_steps.py (`autopipestack`) at [line 745](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L745), [line 935](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L935) and  [line 944](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L944).
 
 ##calc_zpt
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L785 "Source") **calc_zpt**(<i>catmag, obsmag, wts, [sigma=3.0, plotter=None]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L785 "Source") **calc_zpt**(<i>catmag, obsmag, wts, [sigma=3.0, plotter=None]</i>)
 
 Find zeropoint using robust scatter.  
 
@@ -165,10 +165,10 @@ Find zeropoint using robust scatter.
 * `rmss` - Standard deviation (without bad weight points) of each observation.
 
 #### Example & Usage
-See autoproc_steps.py (`autopipestack`) at [line 844](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L844), and [line 1039](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L1039).
+See autoproc_steps.py (`autopipestack`) at [line 844](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L844), and [line 1039](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L1039).
 
 ##robust_scat
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L856 "Source") **robust_scat**(<i>diff, wts, nobs, nstars, sigma</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L856 "Source") **robust_scat**(<i>diff, wts, nobs, nstars, sigma</i>)
 
 Calculate robust scatter and set the weight of those above this limit to 0.  
 
@@ -185,10 +185,10 @@ Calculate robust scatter and set the weight of those above this limit to 0.
 * `rmss` - standard deviation (without bad weight points) of each observation.
 
 #### Example & Usage
-See autoproc_depend.py (`calc_zpt`) at [line 829](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L829).
+See autoproc_depend.py (`calc_zpt`) at [line 829](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L829).
 
 ##medclip
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L892 "Source") **medclip**(<i>indata, [clipsig=3.0, maxiter=5, verbose=0]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L892 "Source") **medclip**(<i>indata, [clipsig=3.0, maxiter=5, verbose=0]</i>)
 
 Median iterative sigma-clipping.
 
@@ -200,10 +200,10 @@ Median iterative sigma-clipping.
 * `verbose` **{bool, optional}**: Print out comments.
 
 #### Example & Usage
-See autoproc_depend.py (`skypipecombine`) at [line 305](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L305), [line 352](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L352).
+See autoproc_depend.py (`skypipecombine`) at [line 305](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L305), [line 352](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L352).
 
 ##medclip2d
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L892 "Source") **medclip**(<i>indata, [clipsig=3.0, maxiter=5, verbose=0, overaxis=0]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L892 "Source") **medclip**(<i>indata, [clipsig=3.0, maxiter=5, verbose=0, overaxis=0]</i>)
 
 Median iterative sigma-clipping.
 
@@ -216,10 +216,10 @@ Median iterative sigma-clipping.
 * `overaxis` **{int, optional}**: Axis that we want to take median over.
 
 #### Example & Usage
-See autoproc_depend.py (`skypipecombine`) at [line 377](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L377).
+See autoproc_depend.py (`skypipecombine`) at [line 377](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L377).
 
 ##identify_matches
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L990 "Source") **identify_matches**(<i>queried_stars, found_stars, [match_radius=3.0]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L990 "Source") **identify_matches**(<i>queried_stars, found_stars, [match_radius=3.0]</i>)
 
 Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate distances.
 
@@ -230,4 +230,4 @@ Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate 
 * `match_radius` **{float, optional}**: Max distance (in arcseconds) allowed to identify a match between two stars.
 
 #### Example & Usage
-See autoproc_steps.py (`autopipestack`) at [line 790](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L790), and [line 988](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L988).
+See autoproc_steps.py (`autopipestack`) at [line 790](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L790), and [line 988](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L988).

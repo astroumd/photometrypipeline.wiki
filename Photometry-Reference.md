@@ -9,7 +9,7 @@ Below is a list of all functions that are part of the photometry module.
 * [printhtml](#printhtml) - **HTML report script**
 
 ##photom
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/photometry/photom.py "Source") **photom**(<i>[prefchar='coadd']</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/photometry/photom.py "Source") **photom**(<i>[prefchar='coadd']</i>)
 
 1. Creates a stacked image with all filters (saved to `multicolor.fits` and `multicolor.weight.fits`). 
 2. Crops all of the filter images and combined image to the same size and coordinates `(file).ref.multi.fits`. 
@@ -29,7 +29,7 @@ Below is a list of all functions that are part of the photometry module.
 * `finalphot(FILTER).am` - file containing pixel and coordinate location, mag and 						   corrected mag error of `sextractor` sources found (fluxes_(FILTER).txt)
 
 ##plotphotom
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/photometry/plotphotom.py "Source") **plotphotom**(<i>[prefchar='coadd']</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/photometry/plotphotom.py "Source") **plotphotom**(<i>[prefchar='coadd']</i>)
 
 1. Reads in `prefchar*(FILTER).multi.ref.fits` and `finalphot(FILTER).am`. 
 2. Finds number of unique stars and saves each filter's magnitude and error to the same star. Saves this to `finalmags.txt`.
@@ -51,7 +51,7 @@ Below is a list of all functions that are part of the photometry module.
 [printhtml.py](#printhtml)
 
 ##printhtml
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/photometry/printhtml.py "Source") **printhtml**(<i>filters, colnames</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/photometry/printhtml.py "Source") **printhtml**(<i>filters, colnames</i>)
 
 Create `photcomp.png` comparing magnitude and errors as well as create HTML page that has all of the data easily displayed for up to 9 filters.
 

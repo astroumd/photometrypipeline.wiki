@@ -8,8 +8,8 @@
 
 ## From Source
 * [Windows Installation Instructions](https://github.com/astroumd/photometrypipeline/wiki/Windows-Installation-Instructions)
-* [Mac OS Installation Instructions](https://github.com/astrumd/photometrypipeline/wiki/Manual-Installation-(Linux-Debian))
-* [Linux-Debian Installation Instructions](https://github.com/astrumd/photometrypipeline/wiki/Manual-Installation-(macOS))
+* [Mac OS Installation Instructions](https://github.com/astrumd/photometrypipeline/wiki/Mac-Installation-Instructions)
+* [Linux-Debian Installation Instructions](https://github.com/astrumd/photometrypipeline/wiki/Linux-Debian-Installation-Instructions)
 
 # Reference Documentation
 

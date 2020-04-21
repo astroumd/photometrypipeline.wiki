@@ -5,7 +5,7 @@ Automated image reduction, performed in a sequence of [steps](#steps).
 * [autoproc](#autoproc) - main function.
 
 ##autoproc
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc.py#L4 "Source") **autoproc**(<i>datadir='./', imdir='./imredux/', [start, stop, only, step, redo, nocrclean, nomastersky, quiet, rmifiles, customcat]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc.py#L4 "Source") **autoproc**(<i>datadir='./', imdir='./imredux/', [start, stop, only, step, redo, nocrclean, nomastersky, quiet, rmifiles, customcat]</i>)
 
 Fully-automated image reduction. Returns processed data in `imdir` folder.
 
@@ -45,7 +45,7 @@ autoproc(datadir='./raw/', imdir='./reduced/', redo=1)
 
 If any of the following files are found in the directory where autoproc is run, it will change the default behavior.
        
-* [pipeautoproc.par](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/pipeautoproc.par): Contains various defaults (mainly directory paths).
+* [pipeautoproc.par](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/pipeautoproc.par): Contains various defaults (mainly directory paths).
 
 ####Comments
 
@@ -79,32 +79,32 @@ in a different directory specified by datadir.
 ####Steps
 The code runs in a series of steps in the following order:
 
-1. **Prepare** ([autopipeprepare](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L62 "Source"))
+1. **Prepare** ([autopipeprepare](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L62 "Source"))
  the data by converting the multi-header extension FITS files
 to a standard single frame, and adding extra information to the header. 
 
  Output: `p*.fits` (written to `imredux/` by default.)
 
-2. **Flatten** ([autopipeimflatten](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L142 "Source")) data.  Divide each image by the flatfield.  A more
+2. **Flatten** ([autopipeimflatten](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L142 "Source")) data.  Divide each image by the flatfield.  A more
 refined cropping is also done at this stage, depending on the placement
 of the image area during the run (which is variable.) 
 
  Assumes master flat (eg. `flat_H.fits` in `imredux/` folder.)
 
-3. **Makesky** ([autopipemakesky](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L214 "Source")) makes a master sky (eg. `sky-H.fits` in `imredux/` folder.)
+3. **Makesky** ([autopipemakesky](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L214 "Source")) makes a master sky (eg. `sky-H.fits` in `imredux/` folder.)
 
-4. **Skysubtract** ([autopipeskysub](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L351 "Source"), or [autopipeskysubmed](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L291 "Source") if `nomastersky=True`) subtracts out master sky.
+4. **Skysubtract** ([autopipeskysub](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L351 "Source"), or [autopipeskysubmed](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L291 "Source") if `nomastersky=True`) subtracts out master sky.
 
  Output: `sp*.fits` (written to `imredux/` by default.)
 
-5. **Remove cosmic rays** ([autopipecrcleanim](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L426 "Source")) using the independent routines [cosmics.py](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/cosmics.py) that uses Laplacian cosmic ray identification. See the source for more information.  
+5. **Remove cosmic rays** ([autopipecrcleanim](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L426 "Source")) using the independent routines [cosmics.py](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/cosmics.py) that uses Laplacian cosmic ray identification. See the source for more information.  
 
  *This can be a time-consuming process*. 
  
   Output: `zfp*.fits`
 
-6. **Solve astrometry** ([autopipeastrometry](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L496 "Source")) of the field against the best available online catalog
-(SDSS/2MASS/APASS/USNO-B1.0), using the independent [vlt_autoastrometry.py](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/astrom/vlt_autoastrometry.py) code.
+6. **Solve astrometry** ([autopipeastrometry](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L496 "Source")) of the field against the best available online catalog
+(SDSS/2MASS/APASS/USNO-B1.0), using the independent [vlt_autoastrometry.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/astrom/vlt_autoastrometry.py) code.
 (Also requires `sextractor` to be installed.) 
 
  Uses two passes of `Scamp` for a 
@@ -113,7 +113,7 @@ parameters if already supplied distortion keywords.
 
  Output: `azfp*.fits`
 
-7. **Stack exposures** ([autopipestack](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L635 "Source"))  A weighted, masked median is performed for each field. Requires `swarp` to be installed and properly linked.
+7. **Stack exposures** ([autopipestack](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L635 "Source"))  A weighted, masked median is performed for each field. Requires `swarp` to be installed and properly linked.
 
  Output: `coadd[object].[filter].fits`
 

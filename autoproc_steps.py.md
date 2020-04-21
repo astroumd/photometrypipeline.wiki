@@ -1,4 +1,4 @@
-Reduction steps called by [autoproc.py](https://github.com/maxperry/photometrypipeline/wiki/autoproc.py)
+Reduction steps called by [autoproc.py](https://github.com/astroumd/photometrypipeline/wiki/autoproc.py)
 
 ## Pipeline Input Parameters
 The following structure is used to pass commonly used pipeline variables throughout each steps. See autoproc.py at [line 153](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc.py#L153) and [autopipedefaults](#autopipedefaults) for usage and definition.
@@ -33,7 +33,7 @@ pipevar = { 'autoastrocommand':'autoastrometry',
 * [autopipeastrometry](#autopipeastrometry) - calculate astrometry of image files to fix WCS coordinates.
 * [autopipestack](#autopipestack) - create flux scale and stack images with SWarp.
 
-Functions are called in the same order as above, see autoproc.py at [line 240](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L240) (snippet below).
+Functions are called in the same order as above, see autoproc.py at [line 240](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L240) (snippet below).
 
 ```python
 for step in steps:        
@@ -48,18 +48,18 @@ for step in steps:
 ```
 
 ##autopipedefaults
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L18 "Source") **autopipedefaults**(<i>pipevar</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L18 "Source") **autopipedefaults**(<i>pipevar</i>)
 
-Sets commonly used variables for pipeautoproc to use throughout each step. Uses [pipeautoproc.par](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/pipeautoproc.par) to set variables, otherwise set to default values. Saves in a dictionary.
+Sets commonly used variables for pipeautoproc to use throughout each step. Uses [pipeautoproc.par](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/pipeautoproc.par) to set variables, otherwise set to default values. Saves in a dictionary.
 
 ####Params
 
 * `pipevar` **{dict}**: (Input pipeline parameters)[#pipeline-input-parameters].
 
 ##autopipeprepare
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L62 "Source") **autopipeprepare**(<i>pipevar</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L62 "Source") **autopipeprepare**(<i>pipevar</i>)
 
-Runs [pipeprepare](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#piprepare) on every valid file and saves files with prefix `p`. Changes header with more manageable keywords and does bias/dark subtraction if bias/dark master exists (compares header keywords in files and bias/dark master).
+Runs [pipeprepare](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#piprepare) on every valid file and saves files with prefix `p`. Changes header with more manageable keywords and does bias/dark subtraction if bias/dark master exists (compares header keywords in files and bias/dark master).
 
 ####Params
 
@@ -75,10 +75,10 @@ Saved to `pipevar['imworkingdir']` with `p` prefix.
 
 ####Dependencies
 
-[autoproc_depend.pipeprepare](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#piprepare) 
+[autoproc_depend.pipeprepare](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#piprepare) 
 
 ##autopipeimflatten
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L142 "Source") **autopipeimflatten**(<i>pipevar</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L142 "Source") **autopipeimflatten**(<i>pipevar</i>)
 
 Flattens data using flat with matching filter name, and Saves files with prefix `f`. Flat files that don't match any filter are stored in `pipevar['flatfail']`.
 
@@ -97,10 +97,10 @@ Saved to `pipevar['imworkingdir']` with `f` prefix.
 
 ####Dependencies
 
-[autoproc_depend.flatpipeproc](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#flatpipeproc).
+[autoproc_depend.flatpipeproc](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#flatpipeproc).
 
 ##autopipemakesky
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L214 "Source") **autopipemakesky**(<i>pipevar</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L214 "Source") **autopipemakesky**(<i>pipevar</i>)
 
 Combine sky flats based on filter type (sigma clipping for sources, at least 2 files per filter). See [skypipecombine](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#skypipecombine).
 
@@ -117,7 +117,7 @@ Stored in `pipevar['imworkingdir']` with `fp` prefix.
 Saved to `pipevar['imworkingdir']` with `sky-` prefix.
 
 ##autopipeskysub
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L351 "Source") **autopipeskysub**(<i>pipevar</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L351 "Source") **autopipeskysub**(<i>pipevar</i>)
 
 Subtracts master sky flat from data and subtracts median.
 
@@ -136,10 +136,10 @@ Saved to `pipevar['imworkingdir']` with `s` prefix.
 
 ####Dependencies
 
-[autoproc_depend.skypipeproc](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#skypipeproc).
+[autoproc_depend.skypipeproc](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#skypipeproc).
 
 ##autopipeskysubmed
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L291 "Source") **autopipeskysubmed**(<i>pipevar</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L291 "Source") **autopipeskysubmed**(<i>pipevar</i>)
 
 Subtracts median ONLY, does NOT use master sky.
 
@@ -156,7 +156,7 @@ Stored in `pipevar['imworkingdir']` with `fp` prefix.
 Saved to `pipevar['imworkingdir']` with `s` prefix.
 
 ##autopipecrcleanim
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L426 "Source") **autopipecrcleanim**(<i>pipevar</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L426 "Source") **autopipecrcleanim**(<i>pipevar</i>)
 
 Removes cosmic rays 
 
@@ -174,10 +174,10 @@ Saved to `pipevar['imworkingdir']` with `z` prefix.
 
 ####Dependencies
 
-[autoproc_depend.cosmiczap](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#cosmiczap).
+[autoproc_depend.cosmiczap](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#cosmiczap).
 
 ##autopipeastrometry
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L496 "Source") **autopipeastrometry**(<i>pipevar</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L496 "Source") **autopipeastrometry**(<i>pipevar</i>)
 
 Calculates astrometry of image files to fix WCS coordinates (shift and rotation) in header. Using fast astrometry solver ([vlt_autoastrometry.py](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/astrom/vlt_autoastrometry.py)) with pair-distance matching and asterism matching.  Returns file with corrected WCS coordinates saved with `a` prefix. Runs `Scamp` for additional astrometry corrections, twice, once for basic individual LOOSE correction, second correct all together. Uses distortion of 3 as default, but uses 7 if distortion parameters high (i.e. RATIR H2RG).
 
@@ -195,11 +195,11 @@ Saved to `pipevar['imworkingdir']` with `a` prefix.
 
 ####Dependencies
 
-[autoproc_depend.astrometry](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#astrometry), [vlt_autoastrometry.py](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/astrom/vlt_autoastrometry.py), SCAMP, SExtractor.
+[autoproc_depend.astrometry](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#astrometry), [vlt_autoastrometry.py](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/astrom/vlt_autoastrometry.py), SCAMP, SExtractor.
 
-####Usage of [vlt_autoastrometry.py](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/astrom/vlt_autoastrometry.py)
+####Usage of [vlt_autoastrometry.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/astrom/vlt_autoastrometry.py)
 
-See autoproc_steps.py at [line 541](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L541), `pipevar['autoastrocommand']` is `vlt_autoastrometry.py` as defined in [pipeautoproc.par](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/pipeautoproc.par).
+See autoproc_steps.py at [line 541](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L541), `pipevar['autoastrocommand']` is `vlt_autoastrometry.py` as defined in [pipeautoproc.par](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/pipeautoproc.par).
 
 ```python
 head = pf.getheader(file)
@@ -212,7 +212,7 @@ if 'flat' in targ: continue
 ```
 
 ##autopipestack
-[<>](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L635 "Source") **autopipestack**(<i>pipevar</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L635 "Source") **autopipestack**(<i>pipevar</i>)
 
 Does zeropoint correction on each individual frame using `sextractor` and `get_SEDs`. Creates flux scale (newflxsc) from how close to median of zeropoint values. Uses flux scale to stack images in `swarp` (has moved bad zeropoint values and bad newflxsc values to marked folders - `badzptfit/` and `badflxsc/`) and calculates absolute zeropoint correction of coadd. Saves zeropoint plot as `zpt_(FILTER).ps`.
 
@@ -230,11 +230,11 @@ Saved to `pipevar['imworkingdir']` with `coadd` prefix as `.fits` and `.weight.f
 
 ####Dependencies
 
-SWarp, [get_SEDs.py](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/photometry/dependencies/get_SEDs.py), [autoproc_depend.calc_zpt](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#calc_zpt), [autoproc_depend.findsexobj](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#findsexobj) (SExtractor), [autoproc_depend.identify_matches](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L989).
+SWarp, [get_SEDs.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/photometry/dependencies/get_SEDs.py), [autoproc_depend.calc_zpt](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#calc_zpt), [autoproc_depend.findsexobj](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#findsexobj) (SExtractor), [autoproc_depend.identify_matches](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L989).
 
-####Usage of [autoproc_depend.findsexobj](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#findsexobj)
+####Usage of [autoproc_depend.findsexobj](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#findsexobj)
 
-1. See autoproc_steps.py at [line 741](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L741).
+1. See autoproc_steps.py at [line 741](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L741).
 
  ```python
 for sfile in stacklist:
@@ -250,7 +250,7 @@ for sfile in stacklist:
  * `head['ASTRRMS1']` in (2.0e-4, 5.0e-6)
  * `head['ASTRRMS2']` in (2.0e-4, 5.0e-6)
 
-2. See autoproc_steps.py at [line 931](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L931).
+2. See autoproc_steps.py at [line 931](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L931).
 
  ```python
 head   = pf.getheader(outfl)
@@ -261,7 +261,7 @@ try:
 
  **NOTE**: `outfl` is the fits file coadded with the flux scale using SWarp (see [line 903](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L903)).
 
-3. See autoproc_steps.py at [line 940](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L940).
+3. See autoproc_steps.py at [line 940](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L940).
 
  ```python                        
 head   = pf.getheader(outfl)
@@ -271,9 +271,9 @@ cpsfdi = 1.34 * float(head['SEEPIX'])
 apd.findsexobj(outfl, 3.0, pipevar, pix=pixscl, aperture=cpsfdi, wtimage=outwt, quiet=quiet)
 ```
 
-####Usage of [get_SEDs.py](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/photometry/dependencies/get_SEDs.py)
+####Usage of [get_SEDs.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/photometry/dependencies/get_SEDs.py)
 
-See autoproc_steps.py at [line 805](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L805).
+See autoproc_steps.py at [line 805](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L805).
 
 ```python
 # If custom catalog not provided, catalog doesn't include filter, or 
@@ -288,7 +288,7 @@ if nocustomcat:
 
 ####Usage of SWarp
 
-See autoproc_steps.py at [line 907](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L907).
+See autoproc_steps.py at [line 907](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L907).
 
 ```python
 stackcmd = pipevar['swarpcommand']
@@ -310,15 +310,15 @@ stackcmd = stackcmd + ' -SUBTRACT_BACK N -WRITE_XML N -IMAGEOUT_NAME ' +\
                        ' -FSCALE_KEYWORD NEWFLXSC ' + newtextslist
 ```
 
-####Usage of [autoproc_depend.calc_zpt](https://github.com/maxperry/photometrypipeline/wiki/autoproc_depend.py#calc_zpt)
+####Usage of [autoproc_depend.calc_zpt](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#calc_zpt)
 
-1. See autoproc_steps.py at [line 844](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L844).
+1. See autoproc_steps.py at [line 844](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L844).
 
  ```python
 zpt, scats, rmss = apd.calc_zpt(np.array([refmag]), np.array([obskpm]), np.array([obswts]), sigma=3.0)
 ```
 
-2. See autoproc_steps.py at [line 1039](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L1039).
+2. See autoproc_steps.py at [line 1039](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L1039).
 
  ```python
 czpts, cscats, crmss = apd.calc_zpt(np.array([refmag]), np.array([obskpm]), 
