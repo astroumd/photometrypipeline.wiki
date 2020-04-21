@@ -21,7 +21,6 @@ Now that this is working, let's run some tests.
 * Test that the pipeline is working by running, the following and replying 'y' to all of the prompts:
 
       # cd /work/photometrypipeline
-
       # python test.py
 
 
