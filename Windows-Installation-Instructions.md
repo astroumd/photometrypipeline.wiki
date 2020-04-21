@@ -100,12 +100,6 @@ Open XLaunch, and configure as shown.
 
 # Test the installation
 
-* Test that the pipeline is working
-
-      cd ~/photometrypipeline
-      conda activate photopipe
-      python test.py  # respond 'y' to the prompts
-
 * Test that X forwarding is working
 
       xlogo
@@ -127,3 +121,13 @@ Open XLaunch, and configure as shown.
 
       plt.plot(x,y)
       plt.show()
+
+* Test that the pipeline is working
+
+      cd ~/photometrypipeline
+      conda activate photopipe
+      python test.py  # respond 'y' to the prompts
+
+* Open the co-added image
+
+      ds9 test/copy/reduced/coaddGRB190829A_20200129T021951840_r.fits
