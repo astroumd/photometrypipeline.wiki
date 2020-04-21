@@ -38,71 +38,71 @@ Open XLaunch, and configure as shown.
 
 * Install libraries from the Debian package manager
 
-      sudo apt-get update -y
-      sudo apt-get install -y apt-utils git sextractor swarp scamp missfits gfortran libatlas-base-dev libpng-dev libfreetype6-dev libxft-dev tcl-dev tk-dev python-tk libsm-dev x11-apps saods9 make wget
+      $ sudo apt-get update -y
+      $ sudo apt-get install -y apt-utils git sextractor swarp scamp missfits gfortran libatlas-base-dev libpng-dev libfreetype6-dev libxft-dev tcl-dev tk-dev python-tk libsm-dev x11-apps saods9 make wget
 
 * Link dependencies to match photopipe's expected commands
 
-      sudo ln -s /usr/bin/sextractor /usr/bin/sex
-      sudo ln -s /usr/bin/SWarp /usr/bin/swarp
+      $ sudo ln -s /usr/bin/sextractor /usr/bin/sex
+      $ sudo ln -s /usr/bin/SWarp /usr/bin/swarp
 
 * Install miniconda 2
 
-      mkdir ~/installation_files
-      cd ~/installation_files
-      wget https://repo.anaconda.com/miniconda/Miniconda2-latest-Linux-x86_64.sh
-      bash Miniconda2-latest-Linux-x86_64.sh
+      $ mkdir ~/installation_files
+      $ cd ~/installation_files
+      $ wget https://repo.anaconda.com/miniconda/Miniconda2-latest-Linux-x86_64.sh
+      $ bash Miniconda2-latest-Linux-x86_64.sh
 
 * Restart terminal to make conda commands available
 
 * Install python dependencies
 
-      conda create -n photopipe python=2.7 numpy scipy matplotlib astropy jsonschema ipython conda-build
-      conda activate photopipe
+      $ conda create -n photopipe python=2.7 numpy scipy matplotlib astropy jsonschema ipython conda-build
+      $ conda activate photopipe
 
 * Fix ds9 installation bug
 
-      cd ~/installation_files
-      wget http://ds9.si.edu/download/debian9/ds9.debian9.8.1.tar.gz
-      tar xzvf ds9.debian9.8.1.tar.gz
-      sudo mv ds9 /usr/local/bin
-      sudo rm /usr/bin/ds9
+      $ cd ~/installation_files
+      $ wget http://ds9.si.edu/download/debian9/ds9.debian9.8.1.tar.gz
+      $ tar xzvf ds9.debian9.8.1.tar.gz
+      $ sudo mv ds9 /usr/local/bin
+      $ sudo rm /usr/bin/ds9
 
 * Install remaining AstrOmatic dependency
 
-      cd ~/installation_files
-      wget http://cdsarc.u-strasbg.fr/ftp/pub/sw/cdsclient.tar.gz
-      tar -zxvf cdsclient.tar.gz
-      cd cdsclient-3.84/
-      ./configure
-      make
-      sudo make install
+      $ cd ~/installation_files
+      $ wget http://cdsarc.u-strasbg.fr/ftp/pub/sw/cdsclient.tar.gz
+      $ tar -zxvf cdsclient.tar.gz
+      $ cd cdsclient-3.84/
+      $ ./configure
+      $ make
+      $ sudo make install
 
 # Install photopipe
 
 * clone and build photopipe
 
-      cd ~  # or wherever you would like this folder to live
-      conda activate photopipe
-      git clone https://github.com/astroumd/photometrypipeline.git
-      conda develop photometrypipeline
-      cd photometrypipeline
-      python setup.py build
+      $ cd ~  # or wherever you would like this folder to live
+      $ conda activate photopipe
+      $ git clone https://github.com/astroumd/photometrypipeline.git
+      $ conda develop photometrypipeline
+      $ cd photometrypipeline
+      $ python setup.py build
 
 * Switch matplotlib interactive backend to get rid of QT error
 
-      cd ~/installation_files
-      conda activate photopipe
-      pltrc=$(python -c "import matplotlib; print(matplotlib.matplotlib_fname())")
-      sed 's/#backend : qt5agg/backend : TKagg/g' $pltrc > ./temprc
-      cp $pltrc matplotlibrc_old
-      cp ./temprc $pltrc
+      $ cd ~/installation_files
+      $ conda activate photopipe
+      $ pltrc=$(python -c "import matplotlib; print(matplotlib.matplotlib_fname())")
+      $ sed 's/#backend : qt5agg/backend : TKagg/g' $pltrc > ./temprc
+      $ cp $pltrc matplotlibrc_old
+      $ cp ./temprc $pltrc
 
 # Test the installation
 
 * Test that X forwarding is working
 
-      xlogo
+      $ xlogo
 
     You should see the X server logo appear
 
@@ -110,7 +110,7 @@ Open XLaunch, and configure as shown.
 
     Start an ipython console
 
-      ipython
+      $ ipython
 
     Create a plot
 
@@ -124,10 +124,10 @@ Open XLaunch, and configure as shown.
 
 * Test that the pipeline is working
 
-      cd ~/photometrypipeline
-      conda activate photopipe
-      python test.py  # respond 'y' to the prompts
+      $ cd ~/photometrypipeline
+      $ conda activate photopipe
+      $ python test.py  # respond 'y' to the prompts
 
 * Open the co-added image
 
-      ds9 test/copy/reduced/coaddGRB190829A_20200129T021951840_r.fits
+      $ ds9 test/copy/reduced/coaddGRB190829A_20200129T021951840_r.fits

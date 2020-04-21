@@ -78,35 +78,34 @@ Open XLaunch, and configure as shown.
 
 * Now we're ready to run the docker container in the PowerShell by replacing `/path/to/your/data/directory` and `IPADDRESS` with the necessary values and running:
 
-        docker run -it -v /path/to/your/data/directory:/mnt/data -e DISPLAY="IPADDRESS:0.0" --name photopipe1 joedurbak/photopipe
+        PS C:\> docker run -it -v /path/to/your/data/directory:/mnt/data -e DISPLAY="IPADDRESS:0.0" --name photopipe1 joedurbak/photopipe
 
+    This will start a bash shell within the container.
+    
     * Note: on Windows, you will still need to use "/" instead "\\" for your file paths.
 
         * Example: If I put the data in a directory called Data in my Documents folder, I would replace '/path/to/your/data/directory' as follows
 
-                docker run -it -v c:/Users/durba/Documents/Data:/mnt/data -e DISPLAY="IPADDRESS:0.0" --name photopipe1 joedurbak/photopipe
-
-
-    This will start a bash shell within the container.
+                PS C:\> docker run -it -v c:/Users/durba/Documents/Data:/mnt/data -e DISPLAY="IPADDRESS:0.0" --name photopipe1 joedurbak/photopipe
 
 Now that this is working, let's run some tests.
 
 * Check that your files are available within the container by running
-
-        ls /mnt/data
+      
+        # ls /mnt/data
 
 * Test that x-forwarding is working by running `xlogo`, and seeing if the logo appears
 
 * Test that the pipeline is working by running, the following and replying 'y' to all of the prompts:
 
-        cd /work/photometrypipeline
+        # cd /work/photometrypipeline
 
-        python test.py
+        # python test.py
 
 
 * Check the co-added output by running:
 
-        ds9 /work/photometrypipeline/test/copy/reduced/coaddGRB190829A_20200129T021951840_r.fits
+      # ds9 /work/photometrypipeline/test/copy/reduced/coaddGRB190829A_20200129T021951840_r.fits
 
 * Exit the container by running `exit`
 
@@ -114,8 +113,8 @@ Now that this is working, let's run some tests.
 
 Now that you've downloaded and run this container, you can use it again by running:
 
-    docker start photopipe1 bash
+    PS C:\> docker start photopipe1 bash
 
 Also, if you want to create a new container, you just need to do the same docker run command as before, but with a new name. For example:
 
-    docker run -it -v /path/to/your/data/directory:/mnt/data -e DISPLAY="IPADDRESS:0.0" --name photopipe2 joedurbak/photopipe
+    PS C:\> docker run -it -v /path/to/your/data/directory:/mnt/data -e DISPLAY="IPADDRESS:0.0" --name photopipe2 joedurbak/photopipe

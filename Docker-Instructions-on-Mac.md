@@ -10,7 +10,7 @@
 
 Now we're ready to run the docker container in the terminal by running:
 
-`docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY=host.docker.internal:0 --name photopipe1 joedurbak/photopipe`
+    $ docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY=host.docker.internal:0 --name photopipe1 joedurbak/photopipe
 
 This will start a bash shell within the container.
 
@@ -20,19 +20,18 @@ Now that this is working, let's run some tests.
 
 * Test that the pipeline is working by running, the following and replying 'y' to all of the prompts:
 
-`
-cd /work/photometrypipeline
+      # cd /work/photometrypipeline
 
-python test.py
-`
+      # python test.py
+
 
 * Check the co-added output by running:
 
-`ds9 /work/photometrypipeline/test/copy/reduced/coaddGRB190829A_20200129T021951840_r.fits`
+      # ds9 /work/photometrypipeline/test/copy/reduced/coaddGRB190829A_20200129T021951840_r.fits
 
 * Check that your files are available within the container by running
 
-`ls /mnt/data`
+      # ls /mnt/data
 
 * Exit the container by running `exit`
 
@@ -40,8 +39,8 @@ python test.py
 
 Now that you've downloaded and run this container, you can use it again by running:
 
-`docker start photopipe1 bash`
+    $ docker start photopipe1 bash`
 
 Also, if you want to create a new container, you just need to do the same docker run command as before, but with a new name. For example:
 
-`docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY=host.docker.internal:0 --name photopipe2 joedurbak/photopipe`
+    $ docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY=host.docker.internal:0 --name photopipe2 joedurbak/photopipe
