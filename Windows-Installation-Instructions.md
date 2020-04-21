@@ -86,9 +86,13 @@ Open XLaunch, and configure as shown.
     conda develop photometrypipeline
     cd photometrypipeline
     python setup.py build
+
+# Switch matplotlib interactive backend to get rid of QT error
+
+    cd /
+    conda activate photopipe
     pltrc=$(python -c "import matplotlib; print(matplotlib.matplotlib_fname())")
-    sudo rm $pltrc
-    sudo cp ~/photometrypipeline/matplotlibrc $pltrc
+    sed 's/#backend : qt5agg/backend : TKagg/g' $pltrc > ./temprc
 
 # Test the installation
 
