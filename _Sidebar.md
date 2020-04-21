@@ -1,10 +1,10 @@
 # Installation
 
-[Installation Overview]()
+[Installation Overview](https://github.com/astroumd/photometrypipeline/wiki/Installation-Instructions)
 
 ## Docker
-[Docker Instructions on Mac]()
-[Docker Instructions on Windows]()
+[Docker Instructions on Mac](https://github.com/astroumd/photometrypipeline/wiki/Docker-Instructions-on-Mac)
+[Docker Instructions on Windows](https://github.com/astroumd/photometrypipeline/wiki/Docker-Instructions-on-Windows)
 
 ## From Source
 [Windows Installation Instructions]()
