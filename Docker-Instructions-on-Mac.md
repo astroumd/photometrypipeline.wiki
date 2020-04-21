@@ -8,7 +8,7 @@
 
 # Fetch and run the docker container
 
-Now we're ready to run the docker container in the terminal by running:
+Now we're ready to run the docker container in the terminal or powershell by running:
 
     $ docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY=host.docker.internal:0 --name photopipe1 joedurbak/photopipe
 
