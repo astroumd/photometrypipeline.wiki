@@ -8,6 +8,8 @@ It's worth noting that configuring Windows to work with Linux Docker containers 
 
 * Enable necessary Windows Features
 
+    * Containers
+
     * Hyper-V
 
     * SMB 1.0/CIFS File Sharing Support
