@@ -115,7 +115,7 @@ Now that this is working, let's run some tests.
 
 Now that you've downloaded and run this container, you can use it again by running:
 
-    PS C:\> docker start photopipe1 bash
+    PS C:\> docker start -i photopipe1
 
 Also, if you want to create a new container, you just need to do the same docker run command as before, but with a new name. For example:
 
