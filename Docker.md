@@ -4,7 +4,7 @@ If you already have docker installed, and configured for X forwarding. You can u
 
 Now we're ready to run the docker container in the terminal by running:
 
-    $ docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY=host.docker.internal:0 --name photopipe1 joedurbak/photopipe
+    $ docker run -it -e DISPLAY=host.docker.internal:0 -v /path/to/your/data/directory:/mnt/data --name photopipe1 joedurbak/photopipe
 
 This will start a bash shell within the container.
 
@@ -32,8 +32,8 @@ Now that this is working, let's run some tests.
 
 Now that you've downloaded and run this container, you can use it again by running:
 
-    $ docker start photopipe1 bash
+    $ docker start -i photopipe1
 
 Also, if you want to create a new container, you just need to do the same docker run command as before, but with a new name. For example:
 
-    $ docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY=host.docker.internal:0 --name photopipe2 joedurbak/photopipe
+    $ docker run -it -e DISPLAY=host.docker.internal:0 -v /path/to/your/data/directory:/mnt/data --name photopipe2 joedurbak/photopipe
