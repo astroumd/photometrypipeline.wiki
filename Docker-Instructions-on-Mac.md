@@ -4,13 +4,22 @@
 
 * [Install XQuartz](https://www.xquartz.org/)
 
-* Set XQuartz to "Allow connections from network clients"
+# Configure XQuartz
+
+* Start XQuartz (or other X11 server)
+
+* Set XQuartz (or other) to "Allow connections from network clients"
+
+* Add IP address to X11 allowed list in the terminal
+
+      $ ip=$(ifconfig en0 | grep inet | awk '$1=="inet" {print $2}')
+      $ xhost + $ip
 
 # Fetch and run the docker container
 
-Now we're ready to run the docker container in the terminal or powershell by running:
+Now we're ready to run the docker container in the terminal. With XQuartz still running, execute:
 
-    $ docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY=host.docker.internal:0 --name photopipe1 joedurbak/photopipe
+    $ docker run -it -e DISPLAY=host.docker.internal:0 -v /path/to/your/data/directory:/mnt/data --name photopipe1 joedurbak/photopipe
 
 This will start a bash shell within the container.
 
@@ -38,8 +47,8 @@ Now that this is working, let's run some tests.
 
 Now that you've downloaded and run this container, you can use it again by running:
 
-    $ docker start photopipe1 bash
+    $ docker start -i photopipe1
 
 Also, if you want to create a new container, you just need to do the same docker run command as before, but with a new name. For example:
 
-    $ docker run -it -e -v /path/to/your/data/directory:/mnt/data DISPLAY=host.docker.internal:0 --name photopipe2 joedurbak/photopipe
+    $ docker run -it -e DISPLAY=host.docker.internal:0 -v /path/to/your/data/directory:/mnt/data --name photopipe2 joedurbak/photopipe
