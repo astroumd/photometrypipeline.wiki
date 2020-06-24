@@ -88,7 +88,7 @@ Open XLaunch, and configure as shown.
 
         * Example: If I put the data in a directory called Data in my Documents folder, I would replace '/path/to/your/data/directory' as follows
 
-                PS C:\> docker run -it -v c:/Users/durba/Documents/Data:/mnt/data -e DISPLAY="IPADDRESS:0.0" --name photopipe1 joedurbak/photopipe
+                PS C:\> docker run -it -v c/Users/durba/Documents/Data:/mnt/data -e DISPLAY="IPADDRESS:0.0" --name photopipe1 joedurbak/photopipe
 
 Now that this is working, let's run some tests.
 
