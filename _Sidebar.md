@@ -30,3 +30,5 @@
 # Development
 
 [Overview](https://github.com/astroumd/photometrypipeline/wiki/Developer-Reference)
+
+* [Adding Instruments](https://github.com/astroumd/photometrypipeline/wiki/Adding-New-Instruments)
