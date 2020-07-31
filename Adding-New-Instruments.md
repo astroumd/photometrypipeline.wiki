@@ -140,9 +140,9 @@ instrument_dict = {'ratir': ratir(), 'lmi': lmi(), 'new_instrument': new_instrum
 
 #### 6. Test new instrument
 
-* Place a zipfile with the basic image data in the [test](https://github.com/astroumd/photometrypipeline/tree/master/test) folder
-* Run test.instrument and input the new instruments name (the one used in instrument_dict), the name of the zipfile (ex: test.zip), and the new subfolder in 'test' that the reduced data should be sent to
-* Review the headers after the code terminates to make sure they are all correctly specified
+* Place a zipfile with the test image data in the [test](https://github.com/astroumd/photometrypipeline/tree/master/test) folder
+* Run [test.instrument.py](https://github.com/RIMAS-RATIR-DCT/photometrypipeline/blob/master/test.instrument.py) and input the new instruments name (the one used in instrument_dict), the name of the zipfile (ex: test.zip), and the new subfolder in 'test' that the reduced data should be sent to
+* Review the headers after the code terminates to make sure they are accurate
 
 
 
