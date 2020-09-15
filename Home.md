@@ -1,5 +1,5 @@
 
-<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart%209_14.png" alt="flowchart"/>
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart%209_15.png" alt="flowchart"/>
 
 # Running the Pipeline
 
