@@ -6,6 +6,7 @@ Collection of pre-processing functions for general use.
 * [mkmaster](#mkmaster) - make master calibration frames (bias, dark, flat).
 
 ##choose_calib
+
 [<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/preproc.py#L26 "Source") **choose\_calib**(<i>instrument, ftype, [workdir='./', cams=[0,1,2,3], auto=False, reject\_sat=True, amin=0.2, amax=0.8, save\_select=True, figsize=(8,5), noplot=False]</i>)
 
 Either auto-select or display calibration images for user verification.

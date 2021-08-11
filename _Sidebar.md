@@ -12,6 +12,10 @@
 * [Mac OS Installation Instructions](https://github.com/astroumd/photometrypipeline/wiki/Mac-Installation-Instructions)
 * [Linux-Debian Installation Instructions](https://github.com/astroumd/photometrypipeline/wiki/Linux-Debian-Installation-Instructions)
 
+# Usage
+* [Command Line Interface](https://github.com/astroumd/photometrypipeline/wiki/CLI)
+* [Python Interface]
+
 # Reference Documentation
 
 [Overview](https://github.com/astroumd/photometrypipeline/wiki/Reference-Documentation)
