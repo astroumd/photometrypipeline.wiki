@@ -245,7 +245,7 @@ Note: Each step only selects files with the prefix corresponding to the step bef
 
 ### 5. Cosmic Ray Cleaning
 
-- Removes cosmic rays using Laplacian cosmic ray identification (see [cosmics.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/cosmics.py)
+- Removes cosmic rays using Laplacian cosmic ray identification (see [cosmics.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/cosmics.py))
 - Adds prefix 'z' to the image filename
 - Process occurs using crclean.py
 
