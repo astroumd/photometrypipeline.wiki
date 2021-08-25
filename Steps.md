@@ -10,8 +10,9 @@
 
 ## Prepare
 
-***In:*** raw object files in selected folder ('*.fits'), master bias ('bias_*.fits') , (if applicable) master dark ('dark_*.fits'). 
-***Out:*** bias and dark subtracted frames ('p*.fits'), binary saturation image ('SAT_*.fits').
+***In:*** raw object files in selected folder (`*.fits`), master bias (`bias_*.fits`) , (if applicable) master dark (`dark_*.fits`).
+
+***Out:*** bias and dark subtracted frames (`p*.fits`), binary saturation image (`SAT_*.fits`).
 
 <img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/flowchart_prepare.py.png
 " alt="flow_prepare"/>
@@ -19,12 +20,40 @@
 ### Functions
 #### Called Externally
 * autopipedefaults - Set commonly used variables to use throughout each step.
-* autopipeprepare - Detects master bias/dark and runs 'pipeprepare' on valid frames, assigns 'p' prefix.
+* autopipeprepare - Detects master bias/dark and runs `pipeprepare` on valid frames, assigns 'p' prefix.
 #### Called Internally
 * [pipeprepare](#piprepare) - Normalize header keywords in FITS files and performs bias/dark subtraction.
 * [find_sats](#find_sats) - Creates a binary image detailing saturated pixels.
 
-* ### pipeprepare
+
+## Flatten
+
+***In:***  Bias/dark subtracted frames (`p*.fits`), master flat (`flat_*.fits`).
+
+***Out:*** Flattened frames (`fp*.fits`).
+
+https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/flowchart_flatten.png
+
+### Functions
+#### Called Externally
+* autopipeimflatten - Detects master flat, calls `flatpiperoc`, appends 'f' prefix.
+#### Called Internally
+* [flatpiperoc](#flatpiperoc) - Check if flat is same size as data, then divide for correct filter.
+
+
+## Functions
+* [skypipecombine](#skypipecombine) - Create sigma clipped median sky flat.
+* [skypipeproc](#skypipeproc) - Subtract sky flat from data, then subtract median of that from remaining data. 
+* [cosmiczap](#cosmiczap) - Remove cosmic rays using Laplacian cosmic ray identification written in `cosmics.py`.
+* [astrometry](#astrometry) - Run `sextractor` and `scamp` to refine astrometric solution.
+* [findsexobj](#findsexobj) - Find `sextractor` objects with optional inputs. Estimates seeing from stars found.  
+* [calc_zpt](#calc_zpt) - Find zeropoint using robust scatter.
+* [robust_scat](#robust_scat) - Calculate robust scatter and set the weight of those above this limit to 0.
+* [medclip](#medclip) - Median iterative sigma-clipping.
+* [medclip2d](#medclip2d) - Median iterative sigma-clipping over 2d array.
+* [identify_matches](#identify_matches) - Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate distances.
+
+### pipeprepare
 [<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L12 "Source") **piprepare**(<i>filename, [outname=None, biasfile=None, darkfile=None, verbose=1]</i>)
 
 Adds additional header keywords needed later on in the pipeline and removes unnecessary header keywords by looking through a list of mandatory keywords. Also runs bias and dark subtraction for filters with an existing master bias/dark (CCDs). The prepared images are written to disk with `outname`.
@@ -37,7 +66,7 @@ Adds additional header keywords needed later on in the pipeline and removes unne
 * `darkfile` **{str, optional}**: Absolute path to dark file.
 * `verbose` **{bool, optional}**: Print out comments.
 
-* ### find_sats
+### find_sats
 **find_sats**(filename, data, header)
 
 Uses 'SATURATE' keyword to determine which pixels in the original image are saturated. Creates/saves a binary image of saturated pixels (0: saturated, 1: unsaturated).
@@ -47,22 +76,6 @@ Uses 'SATURATE' keyword to determine which pixels in the original image are satu
 * `filename` **{str}**: Absolute path to FITS file.
 * `data` **{list}**: Data array from FITS file.
 * `header` **{list}**: Header information form FITS file
-
-
-
-## Functions
-
-* [flatpipeproc](#flatpipeproc) - Check if flat is same size as data, then divide for correct filter.
-* [skypipecombine](#skypipecombine) - Create sigma clipped median sky flat.
-* [skypipeproc](#skypipeproc) - Subtract sky flat from data, then subtract median of that from remaining data. 
-* [cosmiczap](#cosmiczap) - Remove cosmic rays using Laplacian cosmic ray identification written in `cosmics.py`.
-* [astrometry](#astrometry) - Run `sextractor` and `scamp` to refine astrometric solution.
-* [findsexobj](#findsexobj) - Find `sextractor` objects with optional inputs. Estimates seeing from stars found.  
-* [calc_zpt](#calc_zpt) - Find zeropoint using robust scatter.
-* [robust_scat](#robust_scat) - Calculate robust scatter and set the weight of those above this limit to 0.
-* [medclip](#medclip) - Median iterative sigma-clipping.
-* [medclip2d](#medclip2d) - Median iterative sigma-clipping over 2d array.
-* [identify_matches](#identify_matches) - Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate distances.
 
 ## flatpipeproc
 [<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L131 "Source") **flatpipeproc**(<i>filename, flatname, [flatminval=0, flatmaxval=0]</i>)
