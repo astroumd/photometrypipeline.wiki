@@ -4,21 +4,23 @@ Automated image reduction, performed in a sequence of [steps](#steps).
 
 * [autoproc](#autoproc) - main function.
 
-##autoproc
+## autoproc
 [<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc.py#L4 "Source") **autoproc**(<i>datadir='./', imdir='./imredux/', [start, stop, only, step, redo, nocrclean, nomastersky, quiet, rmifiles, customcat]</i>)
 
 Fully-automated image reduction. Returns processed data in `imdir` folder.
 
-####Params
+#### Params
 
 * `datadir` **{str}**: Location of raw data (`current directory` if unspecified), followed by a slash.
 * `imdir` **{str}**: Location of processed data (`imredux` if unspecified), followed by a slash.
+* `calir` **{str}**: Location of master calibration files (current directory if unspecified), followed by a slash.
 * `start` **{str, optional}**: Start with this step, skipping previous ones.
 * `stop` **{str, optional}**: End with this step, skipping subsequent ones.
 * `only` **{str, optional}**: Do only this step.
 * `step` **{str, optional}**: Completely identical to `only`, takes precedence.
 * `nocrclean` **{bool, optional}**: Do not zap cosmic rays.
-* `nomastersky` **{bool, optional}**: Do not create master sky, only subtract median of sky.
+* `mastersky` **{bool, optional}**: Create master sky, do not only subtract median of sky.
+* `skyflattarg` **{bool,optional}**: Create individual master skies for each target object. 
 * `redo` **{bool, optional}**: Repeat step(s), overwriting any existing files.
 * `quiet` **{bool, optional}**: (mainly) silent output unless errors.
 * `rmifiles` **{bool, optional}**: Removes intermediate files.
@@ -31,23 +33,24 @@ Fully-automated image reduction. Returns processed data in `imdir` folder.
 	```
 First line will be skipped (use for headers) everything but JHK are expected to be in AB magnitudes, JHK should be in same units as 2MASS (Vega mags).
 * `customcatfilt` **{list of str, optional}**: Filters relevant to custom catalog file (all other filters will use `get_SEDs.py` to calculate catalog from 2MASS + (SDSS or APASS or USNOB1) in that order.
+* `debug` **{bool,optional}**: If True will create additional files used for testing purposes.
 
 **Params for `start`, `stop`, `only`, `step`** 
- listed in order of execution: `'prepare'`, `'flatten'`, `'makesky'`, `'skysub'`, `'crclean'`, `'astrometry'`, `'stack'`.
+ listed in order of execution: `'prepare'`, `'flatten'`, `'makesky'`, `'skysub'`, `'crclean'`, `'astrometry'`, `'zpoint'`, `'stack'`.
 
-####Example
+#### Example
 
 ```python
 autoproc(datadir='./raw/', imdir='./reduced/', redo=1)
 ```
 
-####Additional Options
+#### Additional Options
 
 If any of the following files are found in the directory where autoproc is run, it will change the default behavior.
        
 * [pipeautoproc.par](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/pipeautoproc.par): Contains various defaults (mainly directory paths).
 
-####Comments
+#### Comments
 
 This code is meant to be fully automated, producing science-quality
 output with a single command line with zero intervention.  Reduces
@@ -76,7 +79,7 @@ Filenames for the input raw images are expected to be in
 `2*.fits` format. They can be either in the working directory or 
 in a different directory specified by datadir.
 
-####Steps
+#### Steps
 The code runs in a series of steps in the following order:
 
 1. **Prepare** ([autopipeprepare](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L62 "Source"))
