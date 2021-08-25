@@ -18,14 +18,14 @@ pipevar = { 'autoastrocommand':'autoastrometry',
             'fullastrofail':'',
             'pipeautopath':'',
             'refdatapath':'', 
-            'defaultspath':'' 
+            'defaultspath':'', 
+            'caldir':'.'
           }
 ```
 
 ## Functions
-* [autopipedefaults](#autopipedefaults) - set commonly used variables to use throughout each step.
-* [autopipeprepare](#autopipeprepare) - update image headers and performs bias/dark subtraction.
-* [autopipeimflatten](#autopipeimflatten) - flatten data using flat with matching filter name.
+* [prepare.py](#autopipeprepare) - set commonly used variables and update image headers and performs bias/dark subtraction.
+* [flatten.py](#autopipeimflatten) - flatten data using flat with matching filter name.
 * [autopipemakesky](#autopipemakesky) - combine sky flats based on filter type (sigma clipping for sources).
 * [autopipeskysub](#autopipeskysub) - subtract both master sky and median.
 * [autopipeskysubmed](#autopipeskysubmed) - subtract median, does NOT use master sky.
