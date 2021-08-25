@@ -93,9 +93,9 @@ of the image area during the run (which is variable.)
 
  Assumes master flat (eg. `flat_H.fits` in `imredux/` folder or `caldir`.)
 
-3. **Makesky** ([sky.py] autopipemakesky) makes a master sky for each filter to be used for sky subtraction. If `skyflattarg` is True then will construct a master sky for each target/filter combination (eg. `sky-Z.fits` or `sky-Z_GRB180618A.fits` in `imredux/` folder.)
+3. **Makesky** ([makesky.py]) makes a master sky for each filter to be used for sky subtraction. If `skyflattarg` is True then will construct a master sky for each target/filter combination (eg. `sky-Z.fits` or `sky-Z_GRB180618A.fits` in `imredux/` folder.)
 
-4. **Skysubtract** ([sky.py] autopipeskysub or autopipeskysubmed if `mastersky=False`) subtracts out master sky and median. Or subtracts only the median.
+4. **Skysubtract** ([skysub.py]) subtracts out master sky and median. Or subtracts only the median.
 
  Output: `sp*.fits` (written to `imredux/` by default.)
 
