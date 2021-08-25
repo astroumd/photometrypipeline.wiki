@@ -30,6 +30,7 @@
   * [photom.py](https://github.com/astroumd/photometrypipeline/wiki/Photometry-Reference#photom)
   * [plotphotom.py](https://github.com/astroumd/photometrypipeline/wiki/Photometry-Reference#plotphotom)
   * [printhtml.py](https://github.com/astroumd/photometrypipeline/wiki/Photometry-Reference#printhtml)
+* [Troubleshooting](https://github.com/astroumd/photometrypipeline/wiki/Troubleshooting)
 
 # Development
 
