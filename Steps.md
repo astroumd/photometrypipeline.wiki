@@ -32,7 +32,8 @@
 
 ***Out:*** Flattened frames (`fp*.fits`).
 
-https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/flowchart_flatten.png
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/flowchart_flatten.png" alt="flow_flatten"/>
+
 
 ### Functions
 #### Called Externally
