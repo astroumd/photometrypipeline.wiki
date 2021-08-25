@@ -1,20 +1,26 @@
 ## Steps (photometry\reduction\steps\)
-* [prepare](#prepare.py)       - Normalize header keywords and subtract master bias and dark frames.
-* [flatten](#flatten.py)       - Divides by master flat.
-* [makesky](#makesky.py)       - Creates sigma clipped median master sky flat.
-* [skysub](#skysub.py)         - Subtracts master sky and median of sky.
-* [crclean](#crclean.py)       - Removes cosmic rays
-* [astrometry](#astrometry.py) - Fixes WCS coordinates.
-* [zpoint](#zpoint.py)         - Calculates zero point and flux scale.
-* [stack](#stack.py)           - Stacks frames using Swarp.
+* [prepare.py](#prepare)       - Normalize header keywords and subtract master bias and dark frames.
+* [flatten.py](#flatten)       - Divides by master flat.
+* [makesky.py](#makesky)       - Creates sigma clipped median master sky flat.
+* [skysub.py](#skysub)         - Subtracts master sky and median of sky.
+* [crclean.py](#crclean)       - Removes cosmic rays
+* [astrometry.py](#astrometry) - Fixes WCS coordinates.
+* [zpoint.py](#zpoint)         - Calculates zero point and flux scale.
+* [stack.py](#stack)           - Stacks frames using Swarp.
 
 ## Prepare
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/flowchart_prepare.py.png
+" alt="flow_prepare"/>
 
 ### Functions
+#### Called external to prepare.py
+* [autopipedefaults] - set commonly used variables to use throughout each step.
+* [autopipeprepare](#autopipeprepare) - update image headers and performs bias/dark subtraction.
+#### Called internal to prepare.py
+* [pipeprepare](#piprepare) - Normalize header keywords in FITS files.
 
 ## Functions
 
-* [pipeprepare](#piprepare) - Normalize header keywords in FITS files.
 * [flatpipeproc](#flatpipeproc) - Check if flat is same size as data, then divide for correct filter.
 * [skypipecombine](#skypipecombine) - Create sigma clipped median sky flat.
 * [skypipeproc](#skypipeproc) - Subtract sky flat from data, then subtract median of that from remaining data. 
