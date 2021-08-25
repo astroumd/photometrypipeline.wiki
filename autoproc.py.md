@@ -119,6 +119,6 @@ parameters if already supplied distortion keywords.
 
  Output: `tazfp*.fits`
 
-8. **Stack exposures** ([stack.py]) Requires `swarp` to be installed and properly linked.
+8. **Stack exposures** ([stack.py]) creating Coadded frames and computes absolute zero point. Requires `swarp` to be installed and properly linked.
 
  Output: `coadd[object].[filter].fits`
