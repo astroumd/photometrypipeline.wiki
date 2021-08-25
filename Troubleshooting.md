@@ -2,7 +2,7 @@
 If the pipeline crashes during operation:
 
 * ***Was a `KEYWORD` error recieved?***
-     Check to see that all mandatory keywords listed in
+     Check to see that all [mandatory keywords](https://github.com/astroumd/photometrypipeline/wiki/Adding-New-Instruments)
     
 * ***Did an external call (autoastrometry, swarp, sex) fail?***
     Check that you have specified paths correctly and have the required 
