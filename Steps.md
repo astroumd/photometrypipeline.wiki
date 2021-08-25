@@ -29,6 +29,9 @@ to a standard single frame, adding extra information to the header, and removing
 
 
 ## Flatten
+Flattens the data by dividing each image by the flatfield (master flat).  A more
+refined cropping is also done at this stage, depending on the placement
+of the image area during the run (which is variable.)
 
 ***In:***  Bias/dark subtracted frames (`p*.fits`), master flat (`flat_*.fits`).
 
@@ -44,33 +47,69 @@ to a standard single frame, adding extra information to the header, and removing
 
 
 ## Makesky
+Makes a master sky for each filter to be used for sky subtraction. If `skyflattarg == True` then will construct a master sky for each target/filter combination. A master sky is created by first making a 3D stack of images with the same filter or filter/target. Then it identifies which pixels are considered source pixels and excludes them. Then it take the sigma clipped median pixel by pixel across the stack of images. Any overlapping source pixels across all images are interpolated over.
+
+***Note: Master sky keywords are taken from the middle image of the stack of images. Many keywords will not be useful.***
 
 ***In:***  Flattened frames (`fp*.fits`).
 
-***Out:*** Master sky (ex`sky-.
+***Out:*** Master sky (eg. `sky-Z.fits` or `sky-Z_GRB180618A.fits`)
 
-<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/flowchart_flatten.png" alt="flow_flatten"/>
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart_Makesky.png" alt="flow_makesky"/>
 
 ### Functions
 #### Called Externally
-* autopipeimflatten - Detects master flat, calls `flatpipeproc`, appends 'f' prefix.
+* autopipemakesky - Creates a stack of images by filter or by unique filter/target combinations, calls `call_skypipecombine`.
 #### Called Internally
-* [flatpipeproc](#flatpipeproc) - Check if flat is same size as data, then divide for correct filter.
+* [call_skypipecombine](#call_skycombine) - 
+* [skypipecombine](#skycombine) - Create sigma clipped median sky flat.
+* [medclip](#medclip) - Median iterative sigma-clipping.
+* [medclip2d](#medclip2d) - Median iterative sigma-clipping over 2d array.
+* [masked_interpolation](#masked_interpolation) - Interpolates over masked locations.
+
+## Skysub
+Subtracts out master sky and median if `mastersky == True`, or else subtracts only the median. If `skyflattarg == True` will search for master sky of the form `sky-FILTER_TARGNAME.fits`, or else of the form `sky-FILTER.fits`.
+
+***In:***  Flattened frames (`fp*.fits`), Master sky (eg. `sky-Z.fits` or `sky-Z_GRB180618A.fits`).
+
+***Out:*** Sky subtracted frames ('sfp*.fits').
+
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart_skysub.png" alt="flow_skysub"/>
+
+### Functions
+#### Called Externally
+* autopipeskysubmed - Subtracts median, does not use master sky, appends 's' prefix.
+* autopipeskysub - Locates appropriate master sky file, calls `skypipeproc`,  appends 's' prefix.
+#### Called Internally
+* [skypipeproc](#skypipeproc) - Subtracts master sky flat from data, then subtracts median of that from remaining data.
+
+
+## Crclean
+Removes cosmic rays using the independent routines [cosmics.py](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/cosmics.py) that use Laplacian cosmic ray identification. This process can be skipped with `nocrclean = True` in [autoproc](https://github.com/astroumd/photometrypipeline/wiki/autoproc.py)  
+
+ *This can be a time-consuming process*. 
+
+***In:***  Sky subtracted frames (`sfp*.fits`)
+
+***Out:*** Cosmic ray removed frames ('zsfp*.fits').
+
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart_crclean.png" alt="flow_crclean"/>
+
+### Functions
+#### Called Externally
+* autopipecrcleanim - Calls `cosmiczap`, appends 'z' prefix.
+#### Called Internally
+* [cosmiczap](#cosmiczap) - Remove cosmic rays using Laplacian cosmic ray identification written in `cosmics.py`.
 
 ## Functions
-* [skypipecombine](#skypipecombine) - Create sigma clipped median sky flat.
-* [skypipeproc](#skypipeproc) - Subtract sky flat from data, then subtract median of that from remaining data. 
-* [cosmiczap](#cosmiczap) - Remove cosmic rays using Laplacian cosmic ray identification written in `cosmics.py`.
 * [astrometry](#astrometry) - Run `sextractor` and `scamp` to refine astrometric solution.
 * [findsexobj](#findsexobj) - Find `sextractor` objects with optional inputs. Estimates seeing from stars found.  
 * [calc_zpt](#calc_zpt) - Find zeropoint using robust scatter.
 * [robust_scat](#robust_scat) - Calculate robust scatter and set the weight of those above this limit to 0.
-* [medclip](#medclip) - Median iterative sigma-clipping.
-* [medclip2d](#medclip2d) - Median iterative sigma-clipping over 2d array.
 * [identify_matches](#identify_matches) - Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate distances.
 
 ### pipeprepare
-[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L12 "Source") **piprepare**(<i>filename, [outname=None, biasfile=None, darkfile=None, verbose=1]</i>)
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L12 "Source") **pipeprepare**(<i>filename, [outname=None, biasfile=None, darkfile=None, verbose=1]</i>)
 
 Adds additional header keywords needed later on in the pipeline and removes unnecessary header keywords by looking through a list of mandatory keywords. Also runs bias and dark subtraction for filters with an existing master bias/dark (CCDs). The prepared images are written to disk with `outname`.
 
@@ -299,3 +338,20 @@ Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate 
 
 #### Example & Usage
 See autoproc_steps.py (`autopipestack`) at [line 790](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L790), and [line 988](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L988).
+
+
+
+
+## TODO:
+def masked_interpolation(image, method='nearest'):
+    """
+    Interpolates over masked locations
+    Parameters
+    ----------
+
+    image : np.array
+    method : ‘linear’, ‘nearest’, ‘cubic’}, optional
+
+    Returns np.array
+    -------
+    """
