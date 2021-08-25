@@ -1,10 +1,10 @@
 #### Troubleshooting
 If the pipeline crashes during operation:
 
-* ***Was a `KEYWORD` error recieved?***
+* ***Was a KEYWORD error received?***
      Check to see that all [mandatory keywords](https://github.com/astroumd/photometrypipeline/wiki/Adding-New-Instruments#4-add-necessary-headers-for-auto-processing-in-change_header_keywords) are present and formatted appropriately. Common issues are:
      
-     - `OBSTYPE` is not of the form (ex: 'OBJECT', 'BIAS', 'DARK', 'FLAT') # note: 'FOCUS' is not an acceptable `OBSTYPE` 
+     - Keyword OBSTYPE is not of the form: 'OBJECT', 'BIAS', 'DARK', 'FLAT'. *note: 'FOCUS' is not an acceptable OBSTYPE
     
 * ***Did an external call (autoastrometry, swarp, sex) fail?***
     Check that you have specified paths correctly and have the required 
