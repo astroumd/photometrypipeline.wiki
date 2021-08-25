@@ -12,7 +12,7 @@ If the pipeline crashes during operation:
 
 * ***Did the pipeline fail at the MAKESKY step?***
    Check to see if there are large saturated portions in a majority of the frames (if 'skyflattarg = True' then check if the majority of a frames from a 
-   single target have this distortion). 
+   single target have this distortion). The images may require greater dithering so sources do not overlap, otherwise large sections of the sky will be interpolated over.
 
 * ***Did an external call (autoastrometry, swarp, sex) fail?***
     Check that you have specified paths correctly and have the required 
