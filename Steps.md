@@ -9,6 +9,8 @@
 * [stack.py](#stack)           - Stacks frames using Swarp.
 
 ## Prepare
+Prepares the data by converting the multi-header extension FITS files
+to a standard single frame, adding extra information to the header, and removing extraneous headers. Creates a binary image containing detailing the saturated pixels for each frame. Then preforms bias and dark subtraction via master bias and master dark files.
 
 ***In:*** raw object files in selected folder (`*.fits`), master bias (`bias_*.fits`) , (if applicable) master dark (`dark_*.fits`).
 
@@ -22,7 +24,7 @@
 * autopipedefaults - Set commonly used variables to use throughout each step.
 * autopipeprepare - Detects master bias/dark and runs `pipeprepare` on valid frames, assigns 'p' prefix.
 #### Called Internally
-* [pipeprepare](#piprepare) - Normalize header keywords in FITS files and performs bias/dark subtraction.
+* [pipeprepare](#pipeprepare) - Normalize header keywords in FITS files and performs bias/dark subtraction.
 * [find_sats](#find_sats) - Creates a binary image detailing saturated pixels.
 
 
@@ -34,13 +36,26 @@
 
 <img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/flowchart_flatten.png" alt="flow_flatten"/>
 
+### Functions
+#### Called Externally
+* autopipeimflatten - Detects master flat, calls `flatpipeproc`, appends 'f' prefix.
+#### Called Internally
+* [flatpipeproc](#flatpipeproc) - Check if flat is same size as data, then divide for correct filter.
+
+
+## Makesky
+
+***In:***  Flattened frames (`fp*.fits`).
+
+***Out:*** Master sky (ex`sky-.
+
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/flowchart_flatten.png" alt="flow_flatten"/>
 
 ### Functions
 #### Called Externally
-* autopipeimflatten - Detects master flat, calls `flatpiperoc`, appends 'f' prefix.
+* autopipeimflatten - Detects master flat, calls `flatpipeproc`, appends 'f' prefix.
 #### Called Internally
-* [flatpiperoc](#flatpiperoc) - Check if flat is same size as data, then divide for correct filter.
-
+* [flatpipeproc](#flatpipeproc) - Check if flat is same size as data, then divide for correct filter.
 
 ## Functions
 * [skypipecombine](#skypipecombine) - Create sigma clipped median sky flat.
