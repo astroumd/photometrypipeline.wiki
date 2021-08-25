@@ -18,6 +18,10 @@ If the pipeline crashes during operation:
     Check that you have specified paths correctly and have the required 
     software installed for astrometry/coadding
     
+* ***Did an external call a catalogue fail?***
+    Check that the links to each catalogue are up to date in [get_SEDs.py] 
+(https://github.com/astroumd/photometrypipeline/blob/master/photopipe/photometry/dependencies/get_SEDs.py). This fail will occur in the 'zpoint' or 'stack' step if 'customcat=None'.
+
 * ***Did it encounter some other error while processing a file?***  
     Check which file the program was working on when it crashed. If the
     file is not essential, try deleting it and re-running the pipeline
