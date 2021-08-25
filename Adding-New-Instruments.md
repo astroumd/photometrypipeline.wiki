@@ -85,10 +85,10 @@ The following unique headers must be defined for the auto-processing of the pipe
    * Used to differentiate different cameras (ex: 0, 1, 2)
 
 * OBSTYPE    (string)
-   * Used to specify the type of frame (ex: 'OBJECT', 'BIAS', 'FLAT')
+   * Used to specify the type of frame (ex: 'OBJECT', 'BIAS', 'DARK', 'FLAT')
 
 * OBJNAME    (string)
-   * Target object name (ex: 'GRB160203A', 'BIAS', 'FLAT')
+   * Target object name (ex: 'GRB160203A', 'BIAS', 'DARK', 'FLAT')
 
 * TARGNAME    (string)
    * Same as OBJNAME
