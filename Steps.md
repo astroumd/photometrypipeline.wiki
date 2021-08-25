@@ -10,9 +10,8 @@
 
 ## Prepare
 
-In: raw object files in selected folder (*.fits), master bias ('bias_*.fits') , (if applicable) master dark ('dark_*.fits'). 
-
-Out: bias and dark subtracted frames ('p*.fits'), binary saturation image ('SAT_*.fits').
+***In:*** raw object files in selected folder ('*.fits'), master bias ('bias_*.fits') , (if applicable) master dark ('dark_*.fits'). 
+***Out:*** bias and dark subtracted frames ('p*.fits'), binary saturation image ('SAT_*.fits').
 
 <img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/flowchart_prepare.py.png
 " alt="flow_prepare"/>
