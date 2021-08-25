@@ -23,7 +23,7 @@
 * [Reduction Reference](https://github.com/astroumd/photometrypipeline/wiki/Reduction-Reference)
   * [preproc.py](https://github.com/astroumd/photometrypipeline/wiki/preproc.py)
   * [autoproc.py](https://github.com/astroumd/photometrypipeline/wiki/autoproc.py)
-  * [autoproc_steps.py](https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py)
+  * [Steps](https://github.com/astroumd/photometrypipeline/wiki/Steps)
   * [autoproc_depend.py](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py)
 * [Photometry Reference](https://github.com/astroumd/photometrypipeline/wiki/Photometry-Reference)
   * [autoredux.py](https://github.com/astroumd/photometrypipeline/wiki/Photometry-Reference#autoredux)
