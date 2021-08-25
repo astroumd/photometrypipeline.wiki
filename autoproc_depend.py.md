@@ -13,7 +13,7 @@ Locates calibration files of a specified type. Files must be in pipevar['caldir'
 
 #### Params
 
-* `pipevar` **{dict}**: Dictionary of pertinent variables.
+* `pipevar` **{dict}**:  [Input pipeline parameters](https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#pipeline-input-parameters).
 * `file_format_str` **{str}**: String designating the type of calibration (bias*.fits, dark*.fits, flat*.fits).
 
 ## write_fits
@@ -36,7 +36,7 @@ Finds `sextractor` objects with optional inputs. Estimates seeing from stars fou
 
 * `file` **{str}**: Absolute path to FITS file to run `sextractor` on.
 * `sigma` **{float}**: Detection threshold and analysis threshold for `sextractor`.
-* `pipevar` **{dict}**: (Input pipeline parameters)[https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#pipeline-input-parameters].
+* `pipevar` **{dict}**: [Input pipeline parameters](https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#pipeline-input-parameters).
 * `masksfx` **{str, optional}**: Identifier for `sextractor` `CHECKIMAGE_NAME`.
 * `zeropt` **{float, optional}**: Input value for `sextractor` `MAG_ZEROPOINT`.
 * `wtimage` **{str, optional}**: Absolute file for input for `sextractor` `WEIGHT_IMAGE`.
