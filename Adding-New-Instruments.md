@@ -129,6 +129,12 @@ The following unique headers must be defined for the auto-processing of the pipe
 * CTYPE2   (string)
    * Axis type for WSC axis 2
 
+* CRVAL1   (float)
+   * [deg] RA for WCS Axis 1   
+
+* CRVAL2   (float)
+   * [deg] DEC for WCS Axis 1   
+
 * PV*_*   (float)
    * Distortion parameters (only if necessary)
 
