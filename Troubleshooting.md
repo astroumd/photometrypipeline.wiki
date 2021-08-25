@@ -2,10 +2,18 @@
 If the pipeline crashes during operation:
 
 * ***Was a KEYWORD error received?***
-     Check to see that all [mandatory keywords](https://github.com/astroumd/photometrypipeline/wiki/Adding-New-Instruments#4-add-necessary-headers-for-auto-processing-in-change_header_keywords) are present and formatted appropriately. Common issues are:
-     
-     - Keyword OBSTYPE is not of the form: 'OBJECT', 'BIAS', 'DARK', 'FLAT'. *note: 'FOCUS' is not an acceptable OBSTYPE
-    
+     Check to see that all [mandatory keywords](https://github.com/astroumd/photometrypipeline/wiki/Adding-New-Instruments#4-add-necessary-headers-for- 
+     auto-processing-in-change_header_keywords) are present and formatted appropriately.
+   
+     Common issues are: 
+     - Keyword ***OBSTYPE*** is not of the form: 'OBJECT', 'BIAS', 'DARK', 'FLAT'. ***note: 'FOCUS' is not an acceptable OBSTYPE***
+     - Keywords CRVAL1/CRVAL2 or OBSRA/OBSDEC are missing and astrometry cannot be preformed
+     - The format of original files do not match required format in [specific_instruments.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/instruments/specific_instruments.py)
+
+* ***Did the pipeline fail at the MAKESKY step?***
+   Check to see if there are large saturated portions in a majority of the frames (if 'skyflattarg = True' then check if the majority of a frames from a 
+   single target have this distortion). 
+
 * ***Did an external call (autoastrometry, swarp, sex) fail?***
     Check that you have specified paths correctly and have the required 
     software installed for astrometry/coadding
