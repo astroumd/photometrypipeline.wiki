@@ -221,7 +221,7 @@ Note: Each step only selects files with the prefix corresponding to the step bef
 ### 1. Prepare
 
 - Subtracts the master bias and master dark from each object frame
-- Deletes all headers besides those in 'mandatorykey' in [autoproc_depend.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py)
+- Deletes all extraneous headers keeping only [mandatory headers](https://github.com/astroumd/photometrypipeline/wiki/Adding-New-Instruments#4-add-necessary-headers-for-auto-processing-in-change_header_keywords)
 - Adds prefix 'p' to the image filename
 - Process occurs using prepare.py
 
