@@ -2,8 +2,7 @@
 If the pipeline crashes during operation:
 
 * ***Was a KEYWORD error received?***
-     Check to see that all [mandatory keywords](https://github.com/astroumd/photometrypipeline/wiki/Adding-New-Instruments#4-add-necessary-headers-for- 
-     auto-processing-in-change_header_keywords) are present and formatted appropriately.
+     Check to see that all [mandatory keywords](https://github.com/astroumd/photometrypipeline/wiki/Adding-New-Instruments#4-add-necessary-headers-for-auto-processing-in-change_header_keywords) are present and formatted appropriately.
    
      Common issues are: 
      - Keyword ***OBSTYPE*** is not of the form: 'OBJECT', 'BIAS', 'DARK', 'FLAT'. ***note: 'FOCUS' is not an acceptable OBSTYPE***
