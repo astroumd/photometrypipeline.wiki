@@ -232,6 +232,14 @@ skypipecombine( files[skyflats],
                 type='sky' )
 ```
 
+## masked_interpolation(image, method='nearest'):
+
+    Interpolates over masked locations
+
+**** Params
+* `image` **{np.array}**: Array to interpolate over.
+* `method` **{str,optional}**: Interpolation method {‘linear’, ‘nearest’, ‘cubic’}
+
 ## skypipeproc
 [<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L428 "Source") **skypipeproc**(<i>filename, flatname, outfile, [flatminval=None, flatmaxval=None]</i>)
 
@@ -390,20 +398,3 @@ Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate 
 
 #### Example & Usage
 See autoproc_steps.py (`autopipestack`) at [line 790](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L790), and [line 988](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L988).
-
-
-
-
-## TODO:
-def masked_interpolation(image, method='nearest'):
-    """
-    Interpolates over masked locations
-    Parameters
-    ----------
-
-    image : np.array
-    method : ‘linear’, ‘nearest’, ‘cubic’}, optional
-
-    Returns np.array
-    -------
-    """
