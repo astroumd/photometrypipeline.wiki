@@ -231,11 +231,11 @@ Note: Each step only selects files with the prefix corresponding to the step bef
 - Adds prefix 'f' to the image filename
 - Process occurs using prepare.py
 
-### 3. Fringe Correction
+### 3. Make Sky
 
-- Removes fringe pattern for susceptible bands (ie. Z-band)
--
--
+- Creates master sky for each band
+- If 'skyflattarg' is True, makes master sky for each target/filter combination
+- Process occurs using sky.py
 
 ### 4. Sky Subtraction
 
