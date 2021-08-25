@@ -123,17 +123,35 @@ parameters if already supplied distortion keywords.
 * [astrometry](#astrometry) - Run `sextractor` and `scamp` to refine astrometric solution.
 
 ## Zpoint
-Calculates zero point and flux scale for each field to be used in stacking via a weighted masked median. It first finds sources via `sextractor`. Then it constructs a catalogue based off of a either a passed in custom catalogue (`customcat`) or creates a catalogue using [get_SEDs.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/photometry/dependencies/get_SEDs.py). It identifies and matches the extracted sources and the catalogue sources. Then it calculates the zero point using a robust scatter method. Then it calculates the flux scale and removes frames with a bad zero point or flux scale. This step heavily utilizes methods from [autoproc_depend.py](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py).
+Calculates zero point and flux scale for each field to be used in stacking via a weighted masked median. It first finds sources via `sextractor`. Then it constructs a catalogue based off of a either a passed in custom catalogue (`customcat`) or creates a catalogue using [get_SEDs.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/photometry/dependencies/get_SEDs.py). It identifies and matches the extracted sources and the catalogue sources. Then it removes sources containing saturated pixels using `SAT_*.fits` files. Then it calculates the zero point using a robust scatter method. Then it calculates the flux scale and removes frames with a bad zero point or flux scale. This step heavily utilizes methods from [autoproc_depend.py](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py).
 
 ***In:***  Astrometry corrected frames (`azsfp*.fits`), binary saturation image (`SAT_*.fits`).
 
-***Out:*** Zero point calibrated frames (`tazsfp*.fits`), (if `debug == True`) a plot of difference between catalogue and observed magnitudes before/after zero point calculation ('zptall-*.png'/`zpt-*.png`) and a histogram of magnitude errors for all observed sources (`zptall_hist-*.png`).
+***Out:*** Zero point calibrated frames (`tazsfp*.fits`), Coordinates of saturated sources (SATcoords_*.txt), (if `debug == True`) a plot of difference between catalogue and observed magnitudes before/after zero point calculation ('zptall_*.png'/`zpt_*.png`) and a histogram of magnitude errors for all observed sources (`zptall_hist_*.png`).
 
-<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart_astrometry.png" alt="flow_astrometry"/>
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/flowchart_zpoint.png" alt="flow_zpoint"/>
 
 ### Functions
 #### Called Externally
-* autopipezpoint - Finds 
+* autopipezpoint - Extracts sources via `autoproc_depend/findsexobj`, creates catalogue using `get_SEDs.py`, identifies matches between extracted sources and catalogue via `autoproc_depend/identify_matches`, removes saturated sources, calculates zeropoint using `autoproc_depend/calc_zpt`, calculates flux scale, removes bad frames, appends 't' prefix.
+#### Called Internally
+* [autoproc_depend/findsexobj](#findsexobj) - Find `sextractor` objects with optional inputs. Estimates seeing from stars found.
+* [autoproc_depend/calc_zpt](#calc_zpt) - Find zeropoint using robust scatter.
+* [autoproc_depend/robust_scat](#robust_scat) - Calculate robust scatter and set the weight of those above this limit to 0.
+* [autoproc_depend/identify_matches](#identify_matches) - Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate distances.
+
+## Stack
+Uses flux scale to stack images using `Swarp`. Extracts sources via `autoproc_depend/findsexobj`, creates catalogue using `get_SEDs.py`, identifies matches between extracted sources and catalogue via `autoproc_depend/identify_matches`, reads coordinates of saturated sources from SATcoords_*.txt and removes those sources, calculates the absolute zeropoint using `autoproc_depend/calc_zpt`. Saves coadded images.
+
+***In:***  Zero point calibrated frames (`tazsfp*.fits`), Coordinates of saturated sources (SATcoords_*.txt).
+
+***Out:***  Coadded images (`coadd[object].[filter].fits`), (if `debug == True`) a plot of difference between catalogue and observed magnitudes before/after zero point calculation ('zptall_COADD_*.png'/`zpt_COADD_*.png`) and a histogram of magnitude errors for all observed sources (`zptall_hist_COADD_*.png`).
+
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart_stack.png" alt="flow_stack"/>
+
+### Functions
+#### Called Externally
+* autopipestack - Uses flux scale to stack images in `Swarp`, calculates absolute zero point correction, and save Coadded images.
 #### Called Internally
 * [autoproc_depend/findsexobj](#findsexobj) - Find `sextractor` objects with optional inputs. Estimates seeing from stars found.
 * [autoproc_depend/calc_zpt](#calc_zpt) - Find zeropoint using robust scatter.
