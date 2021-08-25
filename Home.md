@@ -191,12 +191,12 @@ imdata
 
 ## Automatic Processing
 
-This steps involves only one action, running the autoproc_2.py method autoproc_2() using the following: 
+This steps involves only one action, running the autoproc.py method autoproc() using the following: 
 
 ```python
-from photopipe.reduction.auto.autoproc_2 import autoproc_2
+from photopipe.reduction.auto.autoproc import autoproc
 
-autoproc_2(datadir=~/imdata/selected/,
+autoproc(datadir=~/imdata/selected/,
          imdir=~/imdata/reduced/,
          redo=1, nomastersky=True)
 ```
@@ -204,11 +204,11 @@ Once this is done, the final Coadded frames are produced and can be put in a sin
 
 The rest of these instructions will walk through the substeps of this final procedure.
 
-autoproc_2.py has eight steps:
+autoproc.py has eight steps:
 
 * Prepare
 * Flatten
-* Fringe Correction
+* Make Master Sky
 * Sky Subtraction
 * Cosmic Ray Cleaning
 * Astrometry
@@ -231,7 +231,7 @@ Note: Each step only selects files with the prefix corresponding to the step bef
 - Adds prefix 'f' to the image filename
 - Process occurs using prepare.py
 
-### 3. Make Sky
+### 3. Make Master Sky
 
 - Creates master sky for each band
 - If 'skyflattarg' is True, makes master sky for each target/filter combination
