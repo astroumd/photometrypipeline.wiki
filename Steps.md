@@ -9,15 +9,44 @@
 * [stack.py](#stack)           - Stacks frames using Swarp.
 
 ## Prepare
+
 <img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/flowchart_prepare.py.png
 " alt="flow_prepare"/>
 
 ### Functions
-#### Called external to prepare.py
-* [autopipedefaults] - set commonly used variables to use throughout each step.
-* [autopipeprepare](#autopipeprepare) - update image headers and performs bias/dark subtraction.
-#### Called internal to prepare.py
-* [pipeprepare](#piprepare) - Normalize header keywords in FITS files.
+#### Called Externally
+* autopipedefaults - Set commonly used variables to use throughout each step.
+* autopipeprepare - Detects master bias/dark and runs 'pipeprepare' on valid frames, assigns 'p' prefix.
+#### Called Internally
+* [pipeprepare](#piprepare) - Normalize header keywords in FITS files and performs bias/dark subtraction.
+* [find_sats](#find_sats) - Creates a binary image detailing saturated pixels.
+
+### pipeprepare
+[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L12 "Source") **piprepare**(<i>filename, [outname=None, biasfile=None, darkfile=None, verbose=1]</i>)
+
+Adds additional header keywords needed later on in the pipeline and removes unnecessary header keywords by looking through a list of mandatory keywords. Also runs bias and dark subtraction for filters with an existing master bias/dark (CCDs). The prepared images are written to disk with `outname`.
+
+#### Params
+
+* `filename` **{str or list of str}**: Absolute path to FITS file, or list of paths, or file w/list of paths.
+* `outname` **{str, optional}**: Specify output file to write to disk.
+* `biasfile` **{str, optional}**: Absolute path to bias file.
+* `darkfile` **{str, optional}**: Absolute path to dark file.
+* `verbose` **{bool, optional}**: Print out comments.
+
+### find_sats
+**find_sats**(filename, data, header)
+
+Uses 'SATURATE' keyword to determine which pixels in the original image are saturated. Writes  
+
+#### Params
+
+* `filename` **{str or list of str}**: Absolute path to FITS file, or list of paths, or file w/list of paths.
+* `outname` **{str, optional}**: Specify output file to write to disk.
+* `biasfile` **{str, optional}**: Absolute path to bias file.
+* `darkfile` **{str, optional}**: Absolute path to dark file.
+* `verbose` **{bool, optional}**: Print out comments.
+
 
 ## Functions
 
@@ -32,19 +61,6 @@
 * [medclip](#medclip) - Median iterative sigma-clipping.
 * [medclip2d](#medclip2d) - Median iterative sigma-clipping over 2d array.
 * [identify_matches](#identify_matches) - Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate distances.
-
-## pipeprepare
-[<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L12 "Source") **piprepare**(<i>filename, [outname=None, biasfile=None, darkfile=None, verbose=1]</i>)
-
-Adds additional header keywords needed later on in the pipeline and removes unnecessary header keywords by looking through a list of mandatory keywords. Also runs bias and dark subtraction for filters with an existing master bias/dark (CCDs). The prepared images are written to disk with `outname`.
-
-#### Params
-
-* `filename` **{str or list of str}**: Absolute path to FITS file, or list of paths, or file w/list of paths.
-* `outname` **{str, optional}**: Specify output file to write to disk.
-* `biasfile` **{str, optional}**: Absolute path to bias file.
-* `darkfile` **{str, optional}**: Absolute path to dark file.
-* `verbose` **{bool, optional}**: Print out comments.
 
 ## flatpipeproc
 [<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L131 "Source") **flatpipeproc**(<i>filename, flatname, [flatminval=0, flatmaxval=0]</i>)
