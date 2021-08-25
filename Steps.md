@@ -53,7 +53,7 @@ Makes a master sky for each filter to be used for sky subtraction. If `skyflatta
 
 ***In:***  Flattened frames (`fp*.fits`).
 
-***Out:*** Master sky (eg. `sky-Z.fits` or `sky-Z_GRB180618A.fits`)
+***Out:*** Master sky (eg. `sky-Z.fits` or `sky-Z_GRB180618A.fits`), (if `debug == True`) a binary plot detailing which pixels are being masked (`sky-*skymask.fits`) 
 
 <img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart_Makesky.png" alt="flow_makesky"/>
 
@@ -72,7 +72,7 @@ Subtracts out master sky and median if `mastersky == True`, or else subtracts on
 
 ***In:***  Flattened frames (`fp*.fits`), Master sky (eg. `sky-Z.fits` or `sky-Z_GRB180618A.fits`).
 
-***Out:*** Sky subtracted frames ('sfp*.fits').
+***Out:*** Sky subtracted frames (`sfp*.fits`).
 
 <img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart_skysub.png" alt="flow_skysub"/>
 
@@ -91,7 +91,7 @@ Removes cosmic rays using the independent routines [cosmics.py](https://github.c
 
 ***In:***  Sky subtracted frames (`sfp*.fits`)
 
-***Out:*** Cosmic ray removed frames ('zsfp*.fits').
+***Out:*** Cosmic ray removed frames (`zsfp*.fits`).
 
 <img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart_crclean.png" alt="flow_crclean"/>
 
@@ -101,14 +101,48 @@ Removes cosmic rays using the independent routines [cosmics.py](https://github.c
 #### Called Internally
 * [cosmiczap](#cosmiczap) - Remove cosmic rays using Laplacian cosmic ray identification written in `cosmics.py`.
 
-## Functions
-* [astrometry](#astrometry) - Run `sextractor` and `scamp` to refine astrometric solution.
-* [findsexobj](#findsexobj) - Find `sextractor` objects with optional inputs. Estimates seeing from stars found.  
-* [calc_zpt](#calc_zpt) - Find zeropoint using robust scatter.
-* [robust_scat](#robust_scat) - Calculate robust scatter and set the weight of those above this limit to 0.
-* [identify_matches](#identify_matches) - Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate distances.
+## Astrometry
+Solves the astrometry of the field against the best available online catalog
+(SDSS/2MASS/PanSTARRs/APASS/USNO-B1.0), using the independent [vlt_autoastrometry.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/astrom/vlt_autoastrometry.py) code.
+(Also requires `sextractor` to be installed.) 
 
-### pipeprepare
+Uses two passes of `Scamp` for a 
+secondary correction.  Scamp accounts for distortion.  Uses higher distortion
+parameters if already supplied distortion keywords.
+
+***In:***  Cosmic ray zapped frames (`zsfp*.fits`)
+
+***Out:*** Astrometry corrected frames (`azsfp*.fits`).
+
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart_astrometry.png" alt="flow_astrometry"/>
+
+### Functions
+#### Called Externally
+* autopipeastrometry - Calls [vlt_autoastrometry.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/astrom/vlt_autoastrometry.py) for initial coordinate correction, calls `astrometry` twice for coordinate refinements, appends 'a' prefix.
+#### Called Internally
+* [astrometry](#astrometry) - Run `sextractor` and `scamp` to refine astrometric solution.
+
+## Zpoint
+Calculates zero point and flux scale for each field to be used in stacking via a weighted masked median. It first finds sources via `sextractor`. Then it constructs a catalogue based off of a either a passed in custom catalogue (`customcat`) or creates a catalogue using [get_SEDs.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/photometry/dependencies/get_SEDs.py). It identifies and matches the extracted sources and the catalogue sources. Then it calculates the zero point using a robust scatter method. Then it calculates the flux scale and removes frames with a bad zero point or flux scale. This step heavily utilizes methods from [autoproc_depend.py](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py).
+
+***In:***  Astrometry corrected frames (`azsfp*.fits`), binary saturation image (`SAT_*.fits`).
+
+***Out:*** Zero point calibrated frames (`tazsfp*.fits`), (if `debug == True`) a plot of difference between catalogue and observed magnitudes before/after zero point calculation ('zptall-*.png'/`zpt-*.png`) and a histogram of magnitude errors for all observed sources (`zptall_hist-*.png`).
+
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart_astrometry.png" alt="flow_astrometry"/>
+
+### Functions
+#### Called Externally
+* autopipezpoint - Finds 
+#### Called Internally
+* [autoproc_depend/findsexobj](#findsexobj) - Find `sextractor` objects with optional inputs. Estimates seeing from stars found.
+* [autoproc_depend/calc_zpt](#calc_zpt) - Find zeropoint using robust scatter.
+* [autoproc_depend/robust_scat](#robust_scat) - Calculate robust scatter and set the weight of those above this limit to 0.
+* [autoproc_depend/identify_matches](#identify_matches) - Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate distances.
+
+# All Functions
+
+## pipeprepare
 [<>](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L12 "Source") **pipeprepare**(<i>filename, [outname=None, biasfile=None, darkfile=None, verbose=1]</i>)
 
 Adds additional header keywords needed later on in the pipeline and removes unnecessary header keywords by looking through a list of mandatory keywords. Also runs bias and dark subtraction for filters with an existing master bias/dark (CCDs). The prepared images are written to disk with `outname`.
@@ -121,7 +155,7 @@ Adds additional header keywords needed later on in the pipeline and removes unne
 * `darkfile` **{str, optional}**: Absolute path to dark file.
 * `verbose` **{bool, optional}**: Print out comments.
 
-### find_sats
+## find_sats
 **find_sats**(filename, data, header)
 
 Uses 'SATURATE' keyword to determine which pixels in the original image are saturated. Creates/saves a binary image of saturated pixels (0: saturated, 1: unsaturated).
