@@ -61,7 +61,7 @@ Makes a master sky for each filter to be used for sky subtraction. If `skyflatta
 #### Called Externally
 * autopipemakesky - Creates a stack of images by filter or by unique filter/target combinations, calls `call_skypipecombine`.
 #### Called Internally
-* [call_skypipecombine](#call_skycombine) - 
+* [call_skypipecombine](#call_skycombine) - calls `skypipecombine`
 * [skypipecombine](#skycombine) - Create sigma clipped median sky flat.
 * [medclip](#medclip) - Median iterative sigma-clipping.
 * [medclip2d](#medclip2d) - Median iterative sigma-clipping over 2d array.
