@@ -9,26 +9,32 @@ Below is a list of all functions that are part of the reduction module, grouped 
   * [autoproc](https://github.com/astroumd/photometrypipeline/wiki/autoproc.py#autoproc) - main function.
 * photopipe/reduction/steps - **reduction processing steps**.
 
-  * [autopipedefaults] - set commonly used variables to use throughout each step.
-  * [autopipeprepare](https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#autopipeprepare) - update image headers and performs bias/dark subtraction.
-  * [autopipeimflatten](https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#autopipeimflatten) - flatten data using flat with matching filter name.
-  * [autopipemakesky](https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#autopipemakesky) - combine sky flats based on filter type (sigma clipping for sources).
-  * [autopipeskysub](https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#autopipeskysub) - subtract both master sky and median.
-  * [autopipeskysubmed](https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#autopipeskysubmed) - subtract median, does NOT use master sky.
-  * [autopipecrcleanim](https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#autopipecrcleanim) - remove cosmic rays.
-  * [autopipeastrometry](https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#autopipeastrometry) - calculate astrometry of image files to fix WCS coordinates.
-  * [autopipestack](https://github.com/astroumd/photometrypipeline/wiki/autoproc_steps.py#autopipestack) - create flux scale and stack images with SWarp.
+  * [autopipedefaults](https://github.com/astroumd/photometrypipeline/wiki/Steps#prepare) - set commonly used variables to use throughout each step.
+  * [autopipeprepare](https://github.com/astroumd/photometrypipeline/wiki/Steps#prepare) - update image headers and performs bias/dark subtraction.
+  - [pipeprepare](https://github.com/astroumd/photometrypipeline/wiki/Steps#pipeprepare) - Normalize header keywords in FITS files.
+  - [find_sats](https://github.com/astroumd/photometrypipeline/wiki/Steps#find_sats) -
+  * [autopipeimflatten](https://github.com/astroumd/photometrypipeline/wiki/Steps#flatten) - flatten data using flat with matching filter name.
+  - [flatpipeproc](https://github.com/astroumd/photometrypipeline/wiki/Steps#flatpipeproc) - Check if flat is same size as data, then divide for correct filter.
+  * [autopipemakesky](https://github.com/astroumd/photometrypipeline/wiki/Steps#makesky) - combine sky flats based on filter type (sigma clipping for sources).
+  - [call_skypipecombine](https://github.com/astroumd/photometrypipeline/wiki/Steps#call_skycombine) - calls `skypipecombine`
+  - [skypipecombine](https://github.com/astroumd/photometrypipeline/wiki/Steps#skycombine) - Create sigma clipped median sky flat.
+  - [medclip](https://github.com/astroumd/photometrypipeline/wiki/Steps#medclip) - Median iterative sigma-clipping.
+  - [medclip2d](https://github.com/astroumd/photometrypipeline/wiki/Steps#medclip2d) - Median iterative sigma-clipping over 2d array.
+  - [masked_interpolation](https://github.com/astroumd/photometrypipeline/wiki/Steps#masked_interpolation) - 
+  * [autopipeskysub](https://github.com/astroumd/photometrypipeline/wiki/Steps#skysub) - subtract both master sky and median.
+  - [skypipeproc](https://github.com/astroumd/photometrypipeline/wiki/Steps#skypipeproc) - Subtract sky flat from data, then subtract median of that from remaining data. 
+  * [autopipeskysubmed](https://github.com/astroumd/photometrypipeline/wiki/Steps#skysub) - subtract median, does NOT use master sky.
+  * [autopipecrcleanim](https://github.com/astroumd/photometrypipeline/wiki/Steps#crclean) - remove cosmic rays.
+  - [cosmiczap](https://github.com/astroumd/photometrypipeline/wiki/Steps#cosmiczap) - Remove cosmic rays using Laplacian cosmic ray identification written in `cosmics.py`.
+  * [autopipeastrometry](https://github.com/astroumd/photometrypipeline/wiki/Steps#astrometry) - calculate astrometry of image files to fix WCS coordinates.
+  - [astrometry](https://github.com/astroumd/photometrypipeline/wiki/Steps#astrometry) - Run `sextractor` and `scamp` to refine astrometric solution.
+  * [autopipezpoint](https://github.com/astroumd/photometrypipeline/wiki/Steps#zpoint) - calculates zero point and flux scale
+  * [autopipestack](https://github.com/astroumd/photometrypipeline/wiki/Steps#stack) - stack images with SWarp.
 
 * [autoproc_depend.py](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py) - **reduction processing dependencies**.
-  * [pipeprepare](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#piprepare) - Normalize header keywords in FITS files.
-  * [flatpipeproc](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#flatpipeproc) - Check if flat is same size as data, then divide for correct filter.
-  * [skypipecombine](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#skypipecombine) - Create sigma clipped median sky flat.
-  * [skypipeproc](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#skypipeproc) - Subtract sky flat from data, then subtract median of that from remaining data. 
-  * [cosmiczap](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#cosmiczap) - Remove cosmic rays using Laplacian cosmic ray identification written in `cosmics.py`.
-  * [astrometry](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#astrometry) - Run `sextractor` and `scamp` to refine astrometric solution.
+  * [findcals](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#findcals) - Locates calibration files.
+  * [write_fits](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#write_fits) - Creates a FITS file.
   * [findsexobj](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#findsexobj) - Find `sextractor` objects with optional inputs. Estimates seeing from stars found.  
   * [calc_zpt](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#calc_zpt) - Find zeropoint using robust scatter.
   * [robust_scat](#robust_scat) - Calculate robust scatter and set the weight of those above this limit to 0.
-  * [medclip](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#medclip) - Median iterative sigma-clipping.
-  * [medclip2d](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#medclip2d) - Median iterative sigma-clipping over 2d array.
   * [identify_matches](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#identify_matches) - Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate distances.
