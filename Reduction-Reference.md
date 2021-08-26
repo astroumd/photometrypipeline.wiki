@@ -12,7 +12,7 @@ Below is a list of all functions that are part of the reduction module, grouped 
   * [autopipedefaults](https://github.com/astroumd/photometrypipeline/wiki/Steps#prepare) - set commonly used variables to use throughout each step.
   * [autopipeprepare](https://github.com/astroumd/photometrypipeline/wiki/Steps#prepare) - update image headers and performs bias/dark subtraction.
     - [pipeprepare](https://github.com/astroumd/photometrypipeline/wiki/Steps#pipeprepare) - Normalize header keywords in FITS files.
-    - [find_sats](https://github.com/astroumd/photometrypipeline/wiki/Steps#find_sats) -
+    - [find_sats](https://github.com/astroumd/photometrypipeline/wiki/Steps#find_sats) - Creates a binary image detailing saturated pixels.
   * [autopipeimflatten](https://github.com/astroumd/photometrypipeline/wiki/Steps#flatten) - flatten data using flat with matching filter name.
     - [flatpipeproc](https://github.com/astroumd/photometrypipeline/wiki/Steps#flatpipeproc) - Check if flat is same size as data, then divide for correct filter.
   * [autopipemakesky](https://github.com/astroumd/photometrypipeline/wiki/Steps#makesky) - combine sky flats based on filter type (sigma clipping for sources).
