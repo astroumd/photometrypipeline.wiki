@@ -42,6 +42,7 @@ Below is a list of all functions that are part of the reduction module, grouped 
 ### Stacking
   * [autopipestack](https://github.com/astroumd/photometrypipeline/wiki/Steps#stack) - stack images with SWarp.
 
+## Automatic Processing Dependencies
 * [autoproc_depend.py](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py) - **reduction processing dependencies**.
   * [findcals](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#findcals) - Locates calibration files.
   * [write_fits](https://github.com/astroumd/photometrypipeline/wiki/autoproc_depend.py#write_fits) - Creates a FITS file.
