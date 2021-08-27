@@ -171,6 +171,8 @@ Median iterative sigma-clipping.
 #### Example & Usage
 See autoproc_depend.py (`skypipecombine`) at [line 377](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_depend.py#L377).
 
+# autoproc_depend.py Functions
+
 ## findcals
 findcals(pipevar, file_format_str)
 
