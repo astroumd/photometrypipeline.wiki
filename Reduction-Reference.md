@@ -23,7 +23,7 @@ Below is a list of all functions that are part of the reduction module, grouped 
 ### Make Sky
   * [autopipemakesky](https://github.com/astroumd/photometrypipeline/wiki/Steps#makesky) - combine sky flats based on filter type (sigma clipping for sources).
     - [call_skypipecombine](#call_skycombine) - calls `skypipecombine`
-    - [skypipecombine](#skycombine) - Create sigma clipped median sky flat.
+    - [skypipecombine](#skypipecombine) - Create sigma clipped median sky flat.
     - [medclip](#medclip) - Median iterative sigma-clipping.
     - [medclip2d](#medclip2d) - Median iterative sigma-clipping over 2d array.
     - [masked_interpolation](#masked_interpolation) - Interpolates over masked portion of array.
