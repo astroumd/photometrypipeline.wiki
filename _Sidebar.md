@@ -19,7 +19,8 @@
 # Reference Documentation
 
 [Overview](https://github.com/astroumd/photometrypipeline/wiki/Reference-Documentation)
-[Steps](https://github.com/astroumd/photometrypipeline/wiki/Steps)
+
+* [Steps](https://github.com/astroumd/photometrypipeline/wiki/Steps)
 
 * [Reduction Reference](https://github.com/astroumd/photometrypipeline/wiki/Reduction-Reference)
   * [preproc.py](https://github.com/astroumd/photometrypipeline/wiki/preproc.py)
