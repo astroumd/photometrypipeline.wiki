@@ -19,12 +19,12 @@
 # Reference Documentation
 
 [Overview](https://github.com/astroumd/photometrypipeline/wiki/Reference-Documentation)
+[Steps](https://github.com/astroumd/photometrypipeline/wiki/Steps)
 
 * [Reduction Reference](https://github.com/astroumd/photometrypipeline/wiki/Reduction-Reference)
   * [preproc.py](https://github.com/astroumd/photometrypipeline/wiki/preproc.py)
   * [autoproc.py](https://github.com/astroumd/photometrypipeline/wiki/autoproc.py)
-  * [Steps](https://github.com/astroumd/photometrypipeline/wiki/Steps)
-  * [All Functions](https://github.com/astroumd/photometrypipeline/wiki/All-Functions)
+ 
 * [Photometry Reference](https://github.com/astroumd/photometrypipeline/wiki/Photometry-Reference)
   * [autoredux.py](https://github.com/astroumd/photometrypipeline/wiki/Photometry-Reference#autoredux)
   * [photom.py](https://github.com/astroumd/photometrypipeline/wiki/Photometry-Reference#photom)
