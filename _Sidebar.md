@@ -13,6 +13,7 @@
 * [Linux-Debian Installation Instructions](https://github.com/astroumd/photometrypipeline/wiki/Linux-Debian-Installation-Instructions)
 
 # Usage
+* [Quick Run]
 * [Command Line Interface](https://github.com/astroumd/photometrypipeline/wiki/CLI)
 * [Python Interface]
 
