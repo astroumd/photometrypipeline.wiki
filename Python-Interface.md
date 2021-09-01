@@ -1,4 +1,4 @@
-# Running the Pipeline
+# Python Interface
 
 These steps will walk through an example run-through of the photometry pipeline preprocessing and reduction
 
@@ -10,31 +10,36 @@ This includes details on:
 See [Readme.md](https://github.com/astroumd/photometrypipeline/blob/master/README.md) for an abbreviated version of these steps using Ratir format
 
 
-The pipeline is separated into two distinct sections **preprocessing** and **reduction**
+The pipeline is separated into two distinct sections [preprocessing](*Preprocessing) and [reduction](*Reduction)
+
+See [examples](*Instrument Examples) of the following instruments:
+- [LMI](*LMI)
+- [RATIR](*RATIR)
+- [RIMAS](*RIMAS)
 
 ## Preprocessing
 
 ### 1. Initialization
 
-- Before running the pipeline, make sure that all FITS image files are placed in a single directory. The pipeline will automatically select image types via header keyword 'OBSTYPE'.
+Before running the pipeline, make sure that all raw FITS image files are placed in a single directory. The pipeline will automatically select image types via header keyword OBSTYPE. See the following example LMI raw data structure. (Note: raw file formatting is found in [specific_instruments.py](https://github.com/RIMAS-RATIR-DCT/photometrypipeline/blob/master/photopipe/instruments/specific_instruments.py) or see [Instrument Examples](*Instrument Examples))
 
-- Create two sub-directories called 'selected' and 'reduced' for future use. The 'selected' directory will store the selected object files and the 'reduced' directory will store files saved during the reduction
-
-** Lmi Example**
-
+LMI example:
+```
+    ~/imdata
+    |
+    | lmi.0001.fits
+    | lmi.0002.fits
+    | lmi.0003.fits
+    | lmi.0004.fits
+    | ....
+```
+    
+Pipeline assumes that the data directory contains all of the raw files. During the preprocess step it will create the following directory structure:
 
  ```
-    data
+    ~/imdata
     |
     |----calibration  # all calibration files from the preprocess step will appear here
-    |    |
-    |    | bias_[camera].fits
-    |    | ....
-    |    | flat_[filter].fits
-    |    | ....
-    |    | dark_[camera].fits
-    |    | ....
-    |
     |----selected  # all science files selected and formatted by the preprocess step will appear here
     |----reduced  # all files created by the autoproc step will appear here
     |----coadd  # coadded frames from the autoproc step will be moved here to be ready for the photometry step
@@ -43,9 +48,7 @@ The pipeline is separated into two distinct sections **preprocessing** and **red
 
 ### 2. Bias/Dark/Flat frame Selection and Calibration
 
-Next the pipeline will standardize the image file names and headers and begin calibrating bias, dark, and flat frames using choose.choose_calib(). See [Adding New Instruments](https://github.com/astroumd/photometrypipeline/wiki/Adding-New-Instruments) for the standard header and filename information.
-
-Run the following code in a python terminal, replacing 'instrument' with the correct instrument keyname 'ratir', 'lmi', 'rimas', etc. Also allow 'cams' to simply be a list of all cameras for a particular instrument. (ex: In 'lmi' cams = [0], in 'ratir' cams = [0,1,2,3]). Finally, let 'workdir' be the directory in which the FITS images are stored.
+Run the following code in a python terminal, replacing 'instrument' with the correct instrument keyname 'ratir', 'lmi', 'rimas', etc. Also allow 'cams' to simply be a list of all cameras for a particular instrument. (ex: In 'lmi' cams = [0], in 'ratir' cams = [0,1,2,3]). Let 'workdir' be the directory in which the raw FITS files are stored.
 
  ```python
   from photopipe.reduction.preprocess import choose
@@ -54,7 +57,7 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
   
   bias_calib = choose.choose_calib( 'instrument', 
                                      'bias', 
-                                     workdir='~/imdata/', 
+                                     workdir='~/imdata', 
                                      cams=[0,1,...], 
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
@@ -65,7 +68,7 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
   
   dark_calib = choose.choose_calib( 'instrument', 
                                      'dark', 
-                                     workdir='~/imdata/', 
+                                     workdir='~/imdata', 
                                      cams=[0,1,...], 
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
@@ -76,7 +79,7 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
   
   flat_calib = choose.choose_calib( 'instrument', 
                                      'flat', 
-                                     workdir='~/imdata/', 
+                                     workdir='~/imdata', 
                                      cams=[0,1,...], 
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
@@ -88,27 +91,31 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
 
 Each image type calibration will save a corresponding p file in the image directory. Additionally, every image filename will be changed to display the time, image type (b -> 'bias', d -> 'dark', f -> 'flat', o -> 'object'), and camera number (C0, C1, ...).
 
-** Lmi Example**
+** Example **
 
  ```
-imdata  
-│
-│ 20200129T010235C0f.fits
-│ 20200129T021605C0o.fits
-| 20200129T010115C0b.fits
-| ...
-| bias_20200908T172930.p
-| dark_20200908T175521.p
-| flat_20200908T175539.p
-│   
-└───selected
-│
-└───reduced
+    data
+    |
+    |----calibration  # all calibration files from the preprocess step will appear here
+    |    |
+    |    | bias_*.p
+    |    | *b.fits
+    |    | ....
+    |    | dark_*.p
+    |    | *d.fits
+    |    | ....
+    |    | flat_*.p
+    |    | *f.fits
+    |    | ....
+    |
+    |----selected  # all science files selected and formatted by the preprocess step will appear here
+    |----reduced  # all files created by the autoproc step will appear here
+    |----coadd  # coadded frames from the autoproc step will be moved here to be ready for the photometry step
 ```
 
 ### 2. Object frame Selection and Calibration
 
-This step preforms the same operations from the previous step to the object frames and saves copies of the object frames to the 'selected' folder.
+This step preforms the same operations from the previous step to the object frames and saves copies of the object frames to the 'targetdir' which is the 'selected' folder by default.
 
 Run the following using the same notation as before
 
@@ -125,29 +132,21 @@ Run the following using the same notation as before
                                          noplot=False ) 
 ```
 
-Now the selected folder stores copies of the object image frames and a p file for the object frames is created in the main directory.
+Now the selected folder stores copies of the object image frames and a '.p' file for the object frames is created in the main directory.
 
-** Lmi Example**
+** Example **
 
  ```
-imdata  
-│
-│ 20200129T010235C0f.fits
-│ 20200129T021605C0o.fits
-| 20200129T010115C0b.fits
-| ...
-| bias_20200908T172930.p
-| dark_20200908T175521.p
-| flat_20200908T175539.p
-| object_20200908T176349.p
-│   
-└───selected
-│   | 20200129T021605C0o.fits
-|   | ...
-│
-└───reduced
+    data
+    |
+    |----calibration  # all calibration files from the preprocess step will appear here
+    |----selected  # all science files selected and formatted by the preprocess step will appear here
+    |    | *o.fits
+    |    | ....
+    |
+    |----reduced  # all files created by the autoproc step will appear here
+    |----coadd  # coadded frames from the autoproc step will be moved here to be ready for the photometry step
 ```
-
 ### 3. Creating Master Bias/Dark/Flat
 
 Next the pipeline will combine frames by type to create each a master_bias, master_dark, and master_flat using master.mkmaster()
@@ -169,27 +168,18 @@ Run:
 
 The master frames will each be saved in your current directory. Make sure to move them into the 'reduced' directory before continuing onto the automatic preocessing. After moving the master frames, the directory should look similar to the following example. Note: for this example there are no 'dark' frames so the 'master dark' is missing.
 
-** Lmi Example**
+** Example **
 
  ```
-imdata  
-│
-│ 20200129T010235C0f.fits
-│ 20200129T021605C0o.fits
-| 20200129T010115C0b.fits
-| ...
-| bias_20200908T172930.p
-| dark_20200908T175521.p
-| flat_20200908T175539.p
-| object_20200908T176349.p
-│   
-└───selected
-│   | 20200129T021605C0o.fits
-|   | ...
-│
-└───reduced
-│   | bias_C0.fits
-|   | flat_SDSS-R.fits
+    data
+    |
+    |----calibration  # all calibration files from the preprocess step will appear here
+    |----selected  # all science files selected and formatted by the preprocess step will appear here
+    |----reduced  # all files created by the autoproc step will appear here
+    |    | 
+    |    | 
+    |
+    |----coadd  # coadded frames from the autoproc step will be moved here to be ready for the photometry step
 ```
 
 ## Automatic Processing
