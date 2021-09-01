@@ -15,7 +15,7 @@
 # Usage
 * [Quick Run]
 * [Command Line Interface](https://github.com/astroumd/photometrypipeline/wiki/CLI)
-* [Python Interface]
+* [Python Interface](https://github.com/astroumd/photometrypipeline/wiki/Python-Interface)
 
 # Reference Documentation
 
