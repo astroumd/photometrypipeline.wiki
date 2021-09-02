@@ -140,7 +140,6 @@ Now the selected folder stores copies of the object FITS files, and if `save_sel
 
 Next the pipeline will combine frames by type to create each a master bias, master dark, and master flat using [mkmaster](https://github.com/astroumd/photometrypipeline/wiki/preproc.py#mkmaster). The pipeline will also move master files to the calibration folder.
 
-Run:
 
 ```python
 
