@@ -277,9 +277,9 @@ Key Parameters:
 
 Key Parameters:
 - instrument = 'ratir'
-- cams = [0,1] # For bias and dark calibration only
-- cams = [0,1,2,3] # For flat and object calibration only
-- amin = 0.2, amax = 0.8 # For flat and object calibration only
+- cams = [0,1] **For bias and dark calibration only**
+- cams = [0,1,2,3] **For flat and object calibration only**
+- amin = 0.2, amax = 0.8 **For flat and object calibration only**
 
  ```python
   from photopipe.reduction.preprocess import choose
