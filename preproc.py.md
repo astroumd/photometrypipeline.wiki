@@ -45,7 +45,7 @@ Display science images for verification by user.
 
 * `instrument` **{str}**: Instrument name defined in [specific\_instruments.py](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/instruments/specific_instruments.py) (e.g. `ratir`)
 * `workdir` **{str, optional}**: Location of all science frames (`current directory` if unspecified), followed by a slash.
-* `targetdir` **{str, optional}**: Location of selected science frames (`current directory` if unspecified), followed by a slash.
+* `targetdir` **{str, optional}**: Location of selected science frames (will create `selected` directory if unspecified), followed by a slash.
 * `cams` **{list of str, optional}**: Camera numbers, default is all. (e.g. `[0,1,2,3]`)
 * `auto` **{str, optional}**: Select all science frames.
 * `save_select` **{bool, optional}**: Save dictionary of selected frames to python pickle file.
