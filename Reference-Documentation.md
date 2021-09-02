@@ -1,5 +1,7 @@
 If you are new to PhotoPipe, start by reading the [README]() file.
 
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/Flowchart%208_27.png" alt="flowchart"/>
+
 ## Reference Documentation
 Documentation for the main functions available in the Reduction and Photometry modules.
 
