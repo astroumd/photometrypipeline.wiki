@@ -48,7 +48,7 @@ Pipeline assumes that the data directory contains all of the raw files. During t
 
 ### 2. Bias/Dark/Flat frame Selection and Calibration
 
-Run the following code in a python terminal, replacing 'instrument' with the correct instrument keyname 'ratir', 'lmi', 'rimas', etc. Also allow 'cams' to simply be a list of all cameras for a particular instrument. (ex: In 'lmi' cams = [0], in 'ratir' cams = [0,1,2,3]). Let 'workdir' be the directory in which the raw FITS files are stored.
+Run the following code in a python terminal, replacing 'instrument' with the correct instrument keyname 'ratir', 'lmi', 'rimas', etc. Also allow 'cams' to simply be a list of all cameras for a particular instrument. (ex: In 'lmi' cams = [0], in 'ratir' cams = [0,1,2,3], in 'rimas' cams = [0,1]). Let 'workdir' be the directory in which the raw FITS files are stored. See [choose_calib](https://github.com/astroumd/photometrypipeline/wiki/preproc.py#choose_calib) for a comprehensive list of parameters.
 
  ```python
   from photopipe.reduction.preprocess import choose
@@ -89,25 +89,23 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
 
 ```
 
-Each image type calibration will save a corresponding p file in the image directory. Additionally, every image filename will be changed to display the time, image type (b -> 'bias', d -> 'dark', f -> 'flat', o -> 'object'), and camera number (C0, C1, ...).
+Every image filename will be changed to display the time, image type (b -> 'bias', d -> 'dark', f -> 'flat', o -> 'object'), and camera number (C0, C1, ...). Additionally, if `save_select` is True it will save a dictionary of the selected frames by image type.
 
 ** Example **
 
  ```
-    data
+    ~/imdata
+    |
+    | 20210505T005040C0b.fits
+    | 20210505T016389C0d.fits
+    | 20210505T047384C0f.fits
+    | 20210505T064357C0o.fits
+    | .... 
+    | bias_*.p
+    | dark_*.p
+    | flat_*.p
     |
     |----calibration  # all calibration files from the preprocess step will appear here
-    |    |
-    |    | bias_*.p
-    |    | *b.fits
-    |    | ....
-    |    | dark_*.p
-    |    | *d.fits
-    |    | ....
-    |    | flat_*.p
-    |    | *f.fits
-    |    | ....
-    |
     |----selected  # all science files selected and formatted by the preprocess step will appear here
     |----reduced  # all files created by the autoproc step will appear here
     |----coadd  # coadded frames from the autoproc step will be moved here to be ready for the photometry step
@@ -115,7 +113,7 @@ Each image type calibration will save a corresponding p file in the image direct
 
 ### 2. Object frame Selection and Calibration
 
-This step preforms the same operations from the previous step to the object frames and saves copies of the object frames to the 'targetdir' which is the 'selected' folder by default.
+This step preforms the same operations from the previous step to the object frames and saves copies of the object frames to the 'targetdir' which is the 'selected' folder by default. See [choose_science](https://github.com/astroumd/photometrypipeline/wiki/preproc.py#choose_science) for a comprehensive list of parameters.
 
 Run the following using the same notation as before
 
@@ -132,16 +130,17 @@ Run the following using the same notation as before
                                          noplot=False ) 
 ```
 
-Now the selected folder stores copies of the object image frames and a '.p' file for the object frames is created in the main directory.
+Now the selected folder stores copies of the object FITS files, and if `save_select` is True it will save a dictionary of the selected object frames to ~/imdata.
 
 ** Example **
 
  ```
-    data
+    ~/imdata
     |
     |----calibration  # all calibration files from the preprocess step will appear here
     |----selected  # all science files selected and formatted by the preprocess step will appear here
-    |    | *o.fits
+    |    | 20210505T064357C0o.fits
+    |    | 20210505T069374C0o.fits
     |    | ....
     |
     |----reduced  # all files created by the autoproc step will appear here
@@ -149,7 +148,7 @@ Now the selected folder stores copies of the object image frames and a '.p' file
 ```
 ### 3. Creating Master Bias/Dark/Flat
 
-Next the pipeline will combine frames by type to create each a master_bias, master_dark, and master_flat using master.mkmaster()
+Next the pipeline will combine frames by type to create each a master bias, master dark, and master flat using [mkmaster](https://github.com/astroumd/photometrypipeline/wiki/preproc.py#mkmaster). The pipeline will also move master files to the calibration folder.
 
 Run:
 
@@ -166,25 +165,31 @@ Run:
   master.mkmaster('instrument', flat_calib, 'flat')  
 ```
 
-The master frames will each be saved in your current directory. Make sure to move them into the 'reduced' directory before continuing onto the automatic preocessing. After moving the master frames, the directory should look similar to the following example. Note: for this example there are no 'dark' frames so the 'master dark' is missing.
+The master frames will be saved in your current directory, or else you can pass the argument `master_dir` (TODO, add argument and link to preproc).
 
 ** Example **
 
  ```
-    data
+    ~/imdata
     |
     |----calibration  # all calibration files from the preprocess step will appear here
+    |    |
+    |    | bias_[camera].fits
+    |    | ....
+    |    | flat_[filter].fits
+    |    | ....
+    |    | dark_[camera].fits
+    |    | ....
+    |
     |----selected  # all science files selected and formatted by the preprocess step will appear here
     |----reduced  # all files created by the autoproc step will appear here
-    |    | 
-    |    | 
-    |
     |----coadd  # coadded frames from the autoproc step will be moved here to be ready for the photometry step
 ```
 
+
 ## Automatic Processing
 
-This steps involves only one action, running the autoproc.py method autoproc() using the following: 
+This step involves the autoproc.py method. See [autoproc](https://github.com/astroumd/photometrypipeline/wiki/autoproc.py#autoproc) for parameter details: 
 
 ```python
 from photopipe.reduction.auto.autoproc import autoproc
@@ -193,20 +198,26 @@ autoproc(datadir=~/imdata/selected/,
          imdir=~/imdata/reduced/,
          redo=1, nomastersky=True)
 ```
-Once this is done, the final Coadded frames are produced and can be put in a single directory for future photometry
+Once this is done, the final Coadded frames are produced and put in a single directory for photometry
 
-The rest of these instructions will walk through the substeps of this final procedure.
+** Example **
 
-autoproc.py has eight steps:
+ ```
+    ~/imdata
+    |
+    |----calibration  # all calibration files from the preprocess step will appear here
+    |----selected  # all science files selected and formatted by the preprocess step will appear here
+    |----reduced  # all files created by the autoproc step will appear here
+    |    | p20210505T064357C0o.fits
+    |    | fp20210505T064357C0o.fits
+    |    | sfp20210505T064357C0o.fits
+    |    | zsfp20210505T064357C0o.fits
+    |    | azsfp20210505T064357C0o.fits
+    |    | tazsfp20210505T064357C0o.fits
+    |    | ....
+    |
+    |----coadd  # coadded frames from the autoproc step will be moved here to be ready for the photometry step
+    |    | coadd[target]_[date]_[filter].fits
+    |    | ....
+```
 
-* Prepare
-* Flatten
-* Make Master Sky
-* Sky Subtraction
-* Cosmic Ray Cleaning
-* Astrometry
-* Zero point and Flux Scale Calculations
-* Stacking
-
-The methods for these steps can be found in ~\reduction\auto\steps
-Note: Each step only selects files with the prefix corresponding to the step before it (excluding the first step)
