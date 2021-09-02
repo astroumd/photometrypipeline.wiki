@@ -81,7 +81,7 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
 
 Every image filename will be changed to display the time, image type (b -> 'bias', d -> 'dark', f -> 'flat', o -> 'object'), and camera number (C0, C1, ...). Additionally, if `save_select` is True it will save a dictionary of the selected frames by image type.
 
-** Example **
+**Example**
 
  ```
     ~/imdata
@@ -122,7 +122,7 @@ Run the following using the same notation as before
 
 Now the selected folder stores copies of the object FITS files, and if `save_select` is True it will save a dictionary of the selected object frames to ~/imdata.
 
-** Example **
+**Example**
 
  ```
     ~/imdata
@@ -156,7 +156,7 @@ Next the pipeline will combine frames by type to create each a master bias, mast
 
 The master frames will be saved in your current directory, or else you can pass the argument `master_dir` (TODO, add argument and link to preproc).
 
-** Example **
+**Example**
 
  ```
     ~/imdata
@@ -189,7 +189,7 @@ autoproc(datadir=~/imdata/selected/,
 ```
 Once this is done, the final Coadded frames are produced and put in a single directory for photometry
 
-** Example **
+**Example**
 
  ```
     ~/imdata
