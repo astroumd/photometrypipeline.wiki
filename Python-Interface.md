@@ -1,15 +1,5 @@
 # Python Interface
 
-These steps will walk through an example run-through of the photometry pipeline preprocessing and reduction
-
-This includes details on:
-* How to run the pipeline
-* Important methods
-* Example input/output using LMI format
-
-See [Readme.md](https://github.com/astroumd/photometrypipeline/blob/master/README.md) for an abbreviated version of these steps using Ratir format
-
-
 The pipeline is separated into two distinct sections [preprocessing](*Preprocessing) and [reduction](*Reduction)
 
 See [examples](*Instrument Examples) of the following instruments:
@@ -221,3 +211,195 @@ Once this is done, the final Coadded frames are produced and put in a single dir
     |    | ....
 ```
 
+# Instrument Examples
+
+## LMI
+
+Does not require 'dark' reduction or preprocessing.
+
+Key Parameters:
+- instrument = 'lmi'
+- cams = [0]
+
+ ```python
+  from photopipe.reduction.preprocess import choose
+  from photopipe.reduction.preprocess import master
+  from photopipe.reduction.auto.autoproc import autoproc
+  
+  # Bias frames calibration 
+  
+  bias_calib = choose.choose_calib( 'lmi', 
+                                     'bias', 
+                                     workdir='~/imdata', 
+                                     cams=[0], 
+                                     auto=True, 
+                                     amin=0.0, amax=1.0, 
+                                     reject_sat=False, 
+                                     save_select=True, 
+                                     noplot=False )
+
+  # Flat frames calibration 
+  
+  flat_calib = choose.choose_calib( 'lmi', 
+                                     'flat', 
+                                     workdir='~/imdata', 
+                                     cams=[0], 
+                                     auto=True, 
+                                     amin=0.0, amax=1.0, 
+                                     reject_sat=False, 
+                                     save_select=True, 
+                                     noplot=False )  
+
+  # Object Frame Calibration  
+
+  science_dict = choose.choose_science( 'lmi', 
+                                         workdir='~/imdata/, 
+                                         targetdir='~/imdata/selected/', 
+                                         cams=[0], 
+                                         auto=True, 
+                                         save_select=True, 
+                                         calibrate=False, 
+                                         noplot=False ) 
+
+
+  # Make master frames
+  
+  master.mkmaster('lmi', bias_calib, 'bias')
+ 
+  master.mkmaster('lmi', flat_calib, 'flat')  
+
+  # Automatic Processing
+  autoproc(datadir=~/imdata/selected/,
+           imdir=~/imdata/reduced/,
+           redo=1, nomastersky=True)
+```
+## RATIR
+
+Key Parameters:
+- instrument = 'ratir'
+- cams = [0,1] # For bias and dark calibration only
+- cams = [0,1,2,3] # For flat and object calibration only
+- amin = 0.2, amax = 0.8 # For flat and object calibration only
+
+ ```python
+  from photopipe.reduction.preprocess import choose
+  from photopipe.reduction.preprocess import master
+  from photopipe.reduction.auto.autoproc import autoproc
+  
+  # Bias frames calibration 
+  
+  bias_calib = choose.choose_calib( 'ratir', 
+                                     'bias', 
+                                     workdir='~/imdata', 
+                                     cams=[0,1], 
+                                     auto=True, 
+                                     amin=0.0, amax=1.0, 
+                                     reject_sat=False, 
+                                     save_select=True, 
+                                     noplot=False )
+  # Dark frames calibration 
+  
+  dark_calib = choose.choose_calib( 'ratir', 
+                                     'dark', 
+                                     workdir='~/imdata', 
+                                     cams=[0,1], 
+                                     auto=True, 
+                                     amin=0.0, amax=1.0, 
+                                     reject_sat=False, 
+                                     save_select=True, 
+                                     noplot=False )
+  # Flat frames calibration 
+  
+  flat_calib = choose.choose_calib( 'ratir', 
+                                     'flat', 
+                                     workdir='~/imdata', 
+                                     cams=[0,1,2,3], 
+                                     auto=True, 
+                                     amin=0.2, amax=0.8, 
+                                     reject_sat=False, 
+                                     save_select=True, 
+                                     noplot=False )  
+
+  # Object Frame Calibration  
+
+  science_dict = choose.choose_science( 'ratir', 
+                                         workdir='~/imdata/, 
+                                         targetdir='~/imdata/selected/', 
+                                         cams=[0,1,2,3], 
+                                         auto=True, 
+                                         save_select=True, 
+                                         calibrate=False, 
+                                         noplot=False ) 
+
+
+  # Make master frames
+  
+  master.mkmaster('ratir', bias_calib, 'bias')
+
+  master.mkmaster('ratir', dark_calib, 'dark')
+ 
+  master.mkmaster('ratir', flat_calib, 'flat')  
+
+  # Automatic Processing
+  autoproc(datadir=~/imdata/selected/,
+           imdir=~/imdata/reduced/,
+           redo=1, nomastersky=True)
+```
+## RIMAS
+
+Key Parameters:
+- instrument = 'rimas'
+- cams = [0,1]
+
+ ```python
+  from photopipe.reduction.preprocess import choose
+  from photopipe.reduction.preprocess import master
+  from photopipe.reduction.auto.autoproc import autoproc
+  
+  # Bias frames calibration 
+  
+  bias_calib = choose.choose_calib( 'rimas', 
+                                     'bias', 
+                                     workdir='~/imdata', 
+                                     cams=[0,1], 
+                                     auto=True, 
+                                     amin=0.0, amax=1.0, 
+                                     reject_sat=False, 
+                                     save_select=True, 
+                                     noplot=False )
+
+  # Flat frames calibration 
+  
+  flat_calib = choose.choose_calib( 'rimas', 
+                                     'flat', 
+                                     workdir='~/imdata', 
+                                     cams=[0,1], 
+                                     auto=True, 
+                                     amin=0.0, amax=1.0, 
+                                     reject_sat=False, 
+                                     save_select=True, 
+                                     noplot=False )  
+
+  # Object Frame Calibration  
+
+  science_dict = choose.choose_science( 'rimas', 
+                                         workdir='~/imdata/, 
+                                         targetdir='~/imdata/selected/', 
+                                         cams=[0,1], 
+                                         auto=True, 
+                                         save_select=True, 
+                                         calibrate=False, 
+                                         noplot=False ) 
+
+
+  # Make master frames
+  
+  master.mkmaster('rimas', bias_calib, 'bias')
+ 
+  master.mkmaster('rimas', flat_calib, 'flat')  
+
+  # Automatic Processing
+  autoproc(datadir=~/imdata/selected/,
+           imdir=~/imdata/reduced/,
+           redo=1, nomastersky=True)
+```
