@@ -52,7 +52,6 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
                                      reject_sat=False, 
-                                     save_select=True, 
                                      noplot=False )
   # Dark frames calibration 
   
@@ -63,7 +62,6 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
                                      reject_sat=False, 
-                                     save_select=True, 
                                      noplot=False )
   # Flat frames calibration 
   
@@ -74,7 +72,6 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
                                      reject_sat=False, 
-                                     save_select=True, 
                                      noplot=False )  
 
 ```
@@ -115,12 +112,11 @@ Run the following using the same notation as before
                                          targetdir='~/imdata/selected/', 
                                          cams=[0,1,...], 
                                          auto=True, 
-                                         save_select=True, 
                                          calibrate=False, 
                                          noplot=False ) 
 ```
 
-Now the selected folder stores copies of the object FITS files, and if `save_select` is True it will save a dictionary of the selected object frames to ~/imdata.
+Now the selected folder stores copies of the object FITS files and will save a dictionary of the selected object frames to ~/imdata.
 
 **Example**
 
