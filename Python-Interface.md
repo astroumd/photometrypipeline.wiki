@@ -76,7 +76,7 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
 
 ```
 
-Every image filename will be changed to display the time, image type (b -> 'bias', d -> 'dark', f -> 'flat', o -> 'object'), and camera number (C0, C1, ...). Additionally, if `save_select` is True it will save a dictionary of the selected frames by image type.
+Every image filename will be changed to display the time, image type (b -> 'bias', d -> 'dark', f -> 'flat', o -> 'object'), and camera number (C0, C1, ...). Also a dictionary of the selected frames by image type will be saved for future use.
 
 **Example**
 
