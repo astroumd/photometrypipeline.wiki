@@ -202,7 +202,7 @@ Once this is done, the final Coadded frames are produced and put in a single dir
     |    | ....
     |
     |----coadd  # coadded frames from the autoproc step will be moved here to be ready for the photometry step
-    |    | coadd[target]_[date]_[filter].fits
+    |    | coaddGRB180618A_20210505T035244220_SDSS-Z
     |    | ....
 ```
 
