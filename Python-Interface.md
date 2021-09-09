@@ -230,7 +230,6 @@ Key Parameters:
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
                                      reject_sat=False, 
-                                     save_select=True, 
                                      noplot=False )
 
   # Flat frames calibration 
@@ -242,7 +241,6 @@ Key Parameters:
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
                                      reject_sat=False, 
-                                     save_select=True, 
                                      noplot=False )  
 
   # Object Frame Calibration  
@@ -252,7 +250,6 @@ Key Parameters:
                                          targetdir='~/imdata/selected/', 
                                          cams=[0], 
                                          auto=True, 
-                                         save_select=True, 
                                          calibrate=False, 
                                          noplot=False ) 
 
