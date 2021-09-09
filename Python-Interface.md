@@ -51,7 +51,8 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
                                      cams=[0,1,...], 
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
-                                     reject_sat=False, 
+                                     reject_sat=False,
+                                     save_select=True,  
                                      noplot=False )
   # Dark frames calibration 
   
@@ -61,7 +62,8 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
                                      cams=[0,1,...], 
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
-                                     reject_sat=False, 
+                                     reject_sat=False,
+                                     save_select=True,  
                                      noplot=False )
   # Flat frames calibration 
   
@@ -72,6 +74,7 @@ Run the following code in a python terminal, replacing 'instrument' with the cor
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
                                      reject_sat=False, 
+                                     save_select=True, 
                                      noplot=False )  
 
 ```
@@ -112,6 +115,7 @@ Run the following using the same notation as before
                                          targetdir='~/imdata/selected/', 
                                          cams=[0,1,...], 
                                          auto=True, 
+                                         save_select=True, 
                                          calibrate=False, 
                                          noplot=False ) 
 ```
@@ -228,8 +232,9 @@ Key Parameters:
                                      workdir='~/imdata', 
                                      cams=[0], 
                                      auto=True, 
-                                     amin=0.0, amax=1.0, 
-                                     reject_sat=False, 
+                                     amin=0.0, amax=1.0,
+                                     reject_sat=False,
+                                     save_select=True,  
                                      noplot=False )
 
   # Flat frames calibration 
@@ -239,8 +244,9 @@ Key Parameters:
                                      workdir='~/imdata', 
                                      cams=[0], 
                                      auto=True, 
-                                     amin=0.0, amax=1.0, 
-                                     reject_sat=False, 
+                                     amin=0.0, amax=1.0,
+                                     reject_sat=False,
+                                     save_select=True,  
                                      noplot=False )  
 
   # Object Frame Calibration  
@@ -249,7 +255,8 @@ Key Parameters:
                                          workdir='~/imdata/, 
                                          targetdir='~/imdata/selected/', 
                                          cams=[0], 
-                                         auto=True, 
+                                         auto=True,
+                                         save_select=True, 
                                          calibrate=False, 
                                          noplot=False ) 
 
