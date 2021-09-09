@@ -50,7 +50,6 @@ Below is a list of all functions that are part of the reduction module, grouped 
   * [calc_zpt](#calc_zpt) - Find zeropoint using robust scatter.
   * [robust_scat](#robust_scat) - Calculate robust scatter and set the weight of those above this limit to 0.
   * [identify_matches](#identify_matches) - Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate distances.
-  * [move_coadds](#move_coadds) - Moves Coadd Files to their own directory organized by Target.
 
 
 # Step Functions
@@ -330,10 +329,3 @@ Use a kd-tree (3d) to match two lists of stars, using full spherical coordinate 
 
 #### Example & Usage
 See autoproc_steps.py (`autopipestack`) at [line 790](https://github.com/astroumd/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L790), and [line 988](https://github.com/maxperry/photometrypipeline/blob/master/photopipe/reduction/auto/autoproc_steps.py#L988).
-
-## move_coadds(coadd_dir)
-
-Moves coadds to a 'Coadd' directory in the 'reduced' directory. Coadds are organized by Target.
-
-#### Params
-* `coadd_dir` **{str}**: Directory where Coadd frames are located
