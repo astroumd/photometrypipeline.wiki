@@ -11,7 +11,7 @@ See [examples](*Instrument Examples) of the following instruments:
 
 ### 1. Initialization
 
-Before running the pipeline, make sure that all raw FITS image files are placed in a single directory. The pipeline will automatically select image types via header keyword OBSTYPE. See the following example LMI raw data structure. (Note: raw file formatting is found in [specific_instruments.py](https://github.com/RIMAS-RATIR-DCT/photometrypipeline/blob/master/photopipe/instruments/specific_instruments.py) or see [Instrument Examples](#Instrument Examples)
+Before running the pipeline, make sure that all raw FITS image files are placed in a single directory. The pipeline will automatically select image types via header keyword OBSTYPE. See the following example LMI raw data structure. (Note: raw file formatting is found in [specific_instruments.py](https://github.com/RIMAS-RATIR-DCT/photometrypipeline/blob/master/photopipe/instruments/specific_instruments.py) or see [Instrument Examples](https://github.com/astroumd/photometrypipeline/wiki/Python-Interface#instrument-examples)
 
 LMI example:
 ```
