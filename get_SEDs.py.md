@@ -6,6 +6,6 @@
 - [List of Functions](#List-of-Functions)
 
 ## Flowcharts
-<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/get_SEDs.drawio.png" alt="flowchart1"/>
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/get_SEDs_functional.png" alt="flowchart1"/>
 
 ## List of Functions
