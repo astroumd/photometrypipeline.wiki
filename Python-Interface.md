@@ -202,7 +202,7 @@ Once this is done, the final Coadded frames are produced and put in a single dir
     |    | ....
     |
     |----coadd  # coadded frames from the autoproc step will be moved here to be ready for the photometry step
-    |    | coaddGRB180618A_20210505T035244220_SDSS-Z
+    |    | coadd[target]_[date]_[filter].fits
     |    | ....
 ```
 
@@ -286,7 +286,8 @@ Key Parameters:
                                      cams=[0,1], 
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
-                                     reject_sat=False,  
+                                     reject_sat=False, 
+                                     save_select=True, 
                                      noplot=False )
   # Dark frames calibration 
   
@@ -297,6 +298,7 @@ Key Parameters:
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
                                      reject_sat=False, 
+                                     save_select=True, 
                                      noplot=False )
   # Flat frames calibration 
   
@@ -307,6 +309,7 @@ Key Parameters:
                                      auto=True, 
                                      amin=0.2, amax=0.8, 
                                      reject_sat=False, 
+                                     save_select=True, 
                                      noplot=False )  
 
   # Object Frame Calibration  
@@ -316,6 +319,7 @@ Key Parameters:
                                          targetdir='~/imdata/selected/', 
                                          cams=[0,1,2,3], 
                                          auto=True, 
+                                         save_select=True, 
                                          calibrate=False, 
                                          noplot=False ) 
 
@@ -353,6 +357,7 @@ Key Parameters:
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
                                      reject_sat=False, 
+                                     save_select=True, 
                                      noplot=False )
 
   # Flat frames calibration 
@@ -364,6 +369,7 @@ Key Parameters:
                                      auto=True, 
                                      amin=0.0, amax=1.0, 
                                      reject_sat=False, 
+                                     save_select=True, 
                                      noplot=False )  
 
   # Object Frame Calibration  
@@ -373,6 +379,7 @@ Key Parameters:
                                          targetdir='~/imdata/selected/', 
                                          cams=[0,1], 
                                          auto=True, 
+                                         save_select=True, 
                                          calibrate=False, 
                                          noplot=False ) 
 
