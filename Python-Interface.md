@@ -3,9 +3,9 @@
 The pipeline is separated into two distinct sections [preprocessing](*Preprocessing) and [reduction](*Reduction)
 
 See [examples](*Instrument Examples) of the following instruments:
-- [LMI](*LMI)
-- [RATIR](*RATIR)
-- [RIMAS](*RIMAS)
+- [LMI](#LMI)
+- [RATIR](#RATIR)
+- [RIMAS](#RIMAS)
 
 ## Preprocessing
 
