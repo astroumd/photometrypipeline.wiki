@@ -3,9 +3,20 @@
 
 ## Resources:
 - [Flowcharts](#Flowcharts)
-- [List of Functions](#List-of-Functions)
+- [List of Method](#List-of-Methods)
 
 ## Flowcharts
+### Functional Flowchart
+Describes the order operations done in `get_SEDs.py`
+
 <img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/get_SEDs_functional.png" alt="flowchart1"/>
 
-## List of Functions
+
+### Structural Flowchart
+Describes the internal structure of `get_SEDs.py` and the names of pertinent methods, classes, and files
+
+<img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/get_SEDs_methods.png" alt="flowchart2"/>
+
+## List of Methods
+Provides brief description of each method called in chronological order
+
