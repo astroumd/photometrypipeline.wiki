@@ -36,8 +36,8 @@ Provides brief description of each method called in chronological order
    * [_parse_apass](#_parse_apass) - Parses APASS catalogue output.
    * [_query_usnob1](#_query_usnob1) - Queries USNOB1 server.
    * [_parse_usnob1](#_parse_usnob1) - Parses USNOB1 catalogue output. 
-* [fit_sources](#fit_sources) - Wrapper function for multiprocessor use when modeling missing bands.
-* [choose_model](#choose_model) - Finds best SED model for observed magnitudes and errors.
+* [fit_sources](#fit_sources) - Wrapper function for multiprocessor use when modeling missing bands, uses `all_models.npy`.
+* [choose_model](#choose_model) - Finds best SED model for observed magnitudes and errors, uses `err_dict.p`.
 * [_error_C](#_error_C) - Calculates weighted sum of squared errors.
 * [all_models.npy](#all_models.npy) - File containing information for all SED models.
 * [err_dict.p](#err_dict.p) - File containing information about modeled errors for each catalogue and band.
