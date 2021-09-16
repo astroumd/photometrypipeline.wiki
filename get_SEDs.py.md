@@ -20,3 +20,27 @@ Describes the internal structure of `get_SEDs.py` and the names of pertinent met
 ## List of Methods
 Provides brief description of each method called in chronological order
 
+* [zeropoint](#zeropoint) - Initial method called from [zpoint](https://github.com/astroumd/photometrypipeline/wiki/Steps#zpoint) and [stack](https://github.com/astroumd/photometrypipeline/wiki/Steps#stack) steps. Calls/Receives catalogue info and sends catalogue to be saved.
+* [find_field](#find_field) - Finds the best field to query catalogues based on initial extracted star coordinates.
+* [catalogue](#catalogue) - Class that handles the creation of the catalogue.
+   * [produce_catalogue](#produce_catalogue) - Constructs a catalogue by creating an instance of class `online_catalogue_query`, matching several catalogues to 2MASS, identifying which catalogue is best for each matched object, modeling bands that are not present in the catalogue.
+* [online_catalogue_query](#online_catalogue_query) - Class that handles queries to remote catalogues.
+   * [_query_all](#_query_all) - Queries all catalogues (2MASS, SDSS, PanSTARRs, APASS, USNOB1) on an independent thread.
+   * [_query_2mass](#_query_2mass) - Queries 2MASS server.
+   * [_parse_2mass](#_parse_2mass) - Parses 2MASS catalogue output. 
+   * [_query_sdss](#_query_sdss) - Queries SDSS8 server.
+   * [_parse_sdss](#_parse_sdss) - Parses SDSS catalogue output. 
+   * [_query_panstarrs](#_query_panstarrs) - Queries Vizier server.
+   * [_parse_panstarrs](#_parse_panstarrs) - Parses PanSTARRs catalogue output.
+   * [_query_apass](#_query_apass) - Queries APASS server.
+   * [_parse_apass](#_parse_apass) - Parses APASS catalogue output.
+   * [_query_usnob1](#_query_usnob1) - Queries USNOB1 server.
+   * [_parse_usnob1](#_parse_usnob1) - Parses USNOB1 catalogue output. 
+* [fit_sources](#fit_sources) - Wrapper function for multiprocessor use when modeling missing bands.
+* [choose_model](#choose_model) - Finds best SED model for observed magnitudes and errors.
+* [_error_C](#_error_C) - Calculates weighted sum of squared errors.
+* [all_models.npy](#all_models.npy) - File containing information for all SED models.
+* [err_dict.p](#err_dict.p) - File containing information about modeled errors for each catalogue and band.
+* [identify_matches](#identify_matches) - Uses 3d-Tree to match two lists of stars.
+* [save_catalogue](#save_catalogue) - Save ASCII output for catalogue.
+
