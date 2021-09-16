@@ -5,7 +5,7 @@
 - [Flowcharts](#Flowcharts)
 - [List of Method](#List-of-Methods)
 
-## Flowcharts
+# Flowcharts
 ### Functional Flowchart
 Describes the order operations done in `get_SEDs.py`
 
@@ -17,7 +17,7 @@ Describes the internal structure of `get_SEDs.py` and the names of pertinent met
 
 <img src="https://github.com/astroumd/photometrypipeline/blob/master/wiki_files/get_SEDs_methods.png" alt="flowchart2"/>
 
-## List of Methods
+# List of Methods
 Provides brief description of each method called in chronological order
 
 * [zeropoint](#zeropoint) - Initial method called from [zpoint](https://github.com/astroumd/photometrypipeline/wiki/Steps#zpoint) and [stack](https://github.com/astroumd/photometrypipeline/wiki/Steps#stack) steps. Calls/Receives catalogue info and sends catalogue to be saved.
@@ -43,4 +43,18 @@ Provides brief description of each method called in chronological order
 * [err_dict.p](#err_dict.p) - File containing information about modeled errors for each catalogue and band.
 * [identify_matches](#identify_matches) - Uses 3d-Tree to match two lists of stars.
 * [save_catalogue](#save_catalogue) - Save ASCII output for catalogue.
+
+## zeropoint
+**zeropoint**(input_file, band, output_file=None, usnob_thresh=15, alloptstars=False, quiet=False)
+    
+Calculate <band> zeropoint for stars in <input_file>.
+Expects a space-or-tab-delimited ascii input file with the first column RA, the second DEC, and the third instrumental magnitude. Header/comments should be #-demarcated, and all non-commented rows in the file should be numbers only. If an output_file name is given, it saves the entire catalog to that file.
+   
+#### Params
+* `input_file` **{array}**: Input RA, DEC, Magnitude as described above
+* `band` **{str}**: Band of input file.
+* `output_file` **{str, optional}**: Name of output file.
+* `usnob_thresh` ***{int}***: The minimum number of APASS+SDSS sources required before starting to use USNOB sources
+* `alloptstars` ***{bool}***:
+* `quiet` ***{bool}***: If True, prints additional information.
 
