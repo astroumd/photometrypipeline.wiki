@@ -139,11 +139,12 @@ skypipecombine( files[skyflats],
                 type='sky' )
 ```
 
-## masked_interpolation(image, method='nearest'):
+## masked_interpolation
+**masked_interpolation**(image, method='nearest')
 
-    Interpolates over masked locations
+Interpolates over masked locations
 
-**** Params
+#### Params
 * `image` **{np.array}**: Array to interpolate over.
 * `method` **{str,optional}**: Interpolation method {‘linear’, ‘nearest’, ‘cubic’}
 
